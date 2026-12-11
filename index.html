@@ -336,6 +336,11 @@ const fileKind = f => {
   const ext = String(f || "").split("?")[0].split(".").pop().toLowerCase();
   return { pdf: "Drukklare PDF", jpg: "JPG", jpeg: "JPG", png: "PNG", zip: "ZIP", svg: "SVG" }[ext] || "Download";
 };
+/* Versienummer uit de bestandsnaam halen, bv. 140gr_008.pdf -> versie 8 */
+const fileVersion = f => {
+  const m = /_v?(\d{1,4})\.[a-z0-9]+$/i.exec(String(f || "").split("?")[0]);
+  return m ? "versie " + parseInt(m[1], 10) : "";
+};
 const specs = v => {
   if (fileKind(v.file) !== "Drukklare PDF") return "";
   const s = [];
@@ -349,7 +354,7 @@ const sizeBox = v => {
   return `
     <div class="size-box">
       <a class="size" href="${v.file || "#"}" target="_blank" rel="noopener">
-        <span><span class="label">${v.size}</span><small>${fileKind(v.file)}${last ? " · versie " + fmt(last.date) : ""}</small></span>
+        <span><span class="label">${v.size}</span><small>${[fileKind(v.file), fileVersion(v.file), last ? fmt(last.date) : ""].filter(Boolean).join(" · ")}</small></span>
         <span class="arrow">→</span>
       </a>
       ${specs(v)}

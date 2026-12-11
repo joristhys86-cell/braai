@@ -82,8 +82,9 @@ content:
         label: Formaat (bv. 250 ml)
         type: string
       - name: file
-        label: Drukfile
+        label: 'Drukfile · naam: formaat_versie.pdf (bv. 140gr_008.pdf)'
         type: file
+        description: Geef het bestand vóór het opladen een naam met het formaat en een versienummer van 3 cijfers, bv. 140gr_008.pdf voor versie 8. Het versienummer verschijnt dan automatisch op de pagina.
       - name: pdf_standard
         label: PDF-standaard
         type: select
@@ -380,8 +381,9 @@ content:
         label: Formaat (bv. 250 ml)
         type: string
       - name: file
-        label: Drukfile
+        label: 'Drukfile · naam: formaat_versie.pdf (bv. 140gr_008.pdf)'
         type: file
+        description: Geef het bestand vóór het opladen een naam met het formaat en een versienummer van 3 cijfers, bv. 140gr_008.pdf voor versie 8. Het versienummer verschijnt dan automatisch op de pagina.
       - name: pdf_standard
         label: PDF-standaard
         type: select
@@ -476,8 +478,9 @@ content:
         label: Formaat (bv. 250 ml)
         type: string
       - name: file
-        label: Drukfile
+        label: 'Drukfile · naam: formaat_versie.pdf (bv. 140gr_008.pdf)'
         type: file
+        description: Geef het bestand vóór het opladen een naam met het formaat en een versienummer van 3 cijfers, bv. 140gr_008.pdf voor versie 8. Het versienummer verschijnt dan automatisch op de pagina.
       - name: pdf_standard
         label: PDF-standaard
         type: select
@@ -572,8 +575,9 @@ content:
         label: Formaat (bv. 250 ml)
         type: string
       - name: file
-        label: Drukfile
+        label: 'Drukfile · naam: formaat_versie.pdf (bv. 140gr_008.pdf)'
         type: file
+        description: Geef het bestand vóór het opladen een naam met het formaat en een versienummer van 3 cijfers, bv. 140gr_008.pdf voor versie 8. Het versienummer verschijnt dan automatisch op de pagina.
       - name: pdf_standard
         label: PDF-standaard
         type: select
