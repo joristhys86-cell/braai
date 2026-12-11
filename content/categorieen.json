@@ -2,6 +2,7 @@
   "categorieen": [
     {
       "title": "Logo",
+      "type": "bestanden",
       "color": "perzik",
       "intro": "Het Braai-logo als vignet, zoals op het label en als verkort teken. Telkens in JPG, PNG en PDF.",
       "foto": "",
@@ -76,67 +77,15 @@
     },
     {
       "title": "Huisstijl",
+      "type": "huisstijl",
       "color": "salie",
-      "intro": "Alle huisstijlonderdelen: kleuren, lettertypes, iconen en andere assets.",
+      "intro": "Kleurenpalet, lettertypes, de Rays en de mascottes van alle kruiden en sauzen.",
       "foto": "",
-      "products": [
-        {
-          "name": "Kleurenpalet",
-          "color": "salie",
-          "image": "",
-          "variants": [
-            {
-              "size": "PDF met kleurcodes",
-              "file": "files/huisstijl/kleurenpalet.pdf",
-              "log": []
-            }
-          ]
-        },
-        {
-          "name": "Lettertypes",
-          "color": "geel",
-          "image": "",
-          "variants": [
-            {
-              "size": "Overzicht (PDF)",
-              "file": "files/huisstijl/lettertypes.pdf",
-              "log": []
-            }
-          ]
-        },
-        {
-          "name": "Iconen",
-          "color": "lila",
-          "image": "",
-          "variants": [
-            {
-              "size": "SVG (zip)",
-              "file": "files/huisstijl/iconen.zip",
-              "log": []
-            },
-            {
-              "size": "PNG (zip)",
-              "file": "files/huisstijl/iconen-png.zip",
-              "log": []
-            }
-          ]
-        },
-        {
-          "name": "Patroon",
-          "color": "oranje",
-          "image": "",
-          "variants": [
-            {
-              "size": "PDF",
-              "file": "files/huisstijl/patroon.pdf",
-              "log": []
-            }
-          ]
-        }
-      ]
+      "products": []
     },
     {
       "title": "Kruiden",
+      "type": "bestanden",
       "color": "oranje",
       "intro": "Etiketten voor de kruidenpotten, in 140 g en 250 g.",
       "foto": "",
@@ -213,6 +162,7 @@
     },
     {
       "title": "Sauzen",
+      "type": "bestanden",
       "color": "lila",
       "intro": "Etiketten voor de sausflessen, in 250 ml en 500 ml.",
       "foto": "",
@@ -305,8 +255,9 @@
     },
     {
       "title": "Varia",
+      "type": "bestanden",
       "color": "geel",
-      "intro": "Overige ontwerpen, zoals de geschenkdoos.",
+      "intro": "Overige ontwerpen, zoals de geschenkdoos en de beachflag.",
       "foto": "",
       "products": [
         {
@@ -327,13 +278,13 @@
           ]
         },
         {
-          "name": "Item 2",
+          "name": "Beachflag",
           "color": "salie",
           "image": "",
           "variants": [
             {
               "size": "Drukfile",
-              "file": "files/varia/item-2.pdf",
+              "file": "files/varia/beachflag.pdf",
               "log": []
             }
           ]

@@ -16,6 +16,11 @@ content:
           - name: title
             label: Naam categorie
             type: string
+          - name: type
+            label: Soort pagina
+            type: select
+            options:
+              values: [bestanden, huisstijl]
           - name: color
             label: Kleur
             type: select
@@ -94,3 +99,114 @@ content:
       - name: foto_2
         label: Foto onderaan het raster
         type: image
+
+  - name: huisstijl
+    label: Huisstijl
+    type: file
+    path: content/huisstijl.json
+    fields:
+      - name: kleuren
+        label: Kleurenpalet
+        type: object
+        list: true
+        fields:
+          - name: naam
+            label: Naam kleur
+            type: string
+          - name: hex
+            label: HEX (bv. #E1703B)
+            type: string
+          - name: rgb
+            label: RGB (bv. 225, 112, 59)
+            type: string
+          - name: cmyk
+            label: CMYK (optioneel)
+            type: string
+          - name: pantone
+            label: Pantone (optioneel)
+            type: string
+      - name: lettertypes
+        label: Lettertypes
+        type: object
+        list: true
+        fields:
+          - name: naam
+            label: Naam lettertype
+            type: string
+          - name: gebruik
+            label: Waarvoor gebruikt?
+            type: string
+          - name: voorbeeld
+            label: Voorbeeldafbeelding (optioneel)
+            type: image
+          - name: link
+            label: Link naar aankooppagina
+            type: string
+      - name: rays
+        label: Rays
+        type: object
+        fields:
+          - name: image
+            label: Preview
+            type: image
+          - name: variants
+            label: Bestanden
+            type: object
+            list: true
+            fields:
+              - name: size
+                label: Formaat (bv. Set (ZIP))
+                type: string
+              - name: file
+                label: Bestand
+                type: file
+              - name: log
+                label: Logboek van dit bestand
+                type: object
+                list: true
+                fields:
+                  - name: date
+                    label: Datum
+                    type: date
+                  - name: status
+                    label: Status
+                    type: select
+                    options:
+                      values: ["", "Ter goedkeuring", "Aangepast", "Goedgekeurd"]
+                  - name: text
+                    label: Wat is er aangepast?
+                    type: text
+      - name: mascottes_kruiden
+        label: Mascottes kruiden
+        type: object
+        list: true
+        fields:
+          - name: naam
+            label: Naam
+            type: string
+          - name: image
+            label: Prent (preview)
+            type: image
+          - name: jpg
+            label: JPG-bestand
+            type: file
+          - name: png
+            label: PNG-bestand
+            type: file
+      - name: mascottes_sauzen
+        label: Mascottes sauzen
+        type: object
+        list: true
+        fields:
+          - name: naam
+            label: Naam
+            type: string
+          - name: image
+            label: Prent (preview)
+            type: image
+          - name: jpg
+            label: JPG-bestand
+            type: file
+          - name: png
+            label: PNG-bestand
+            type: file
