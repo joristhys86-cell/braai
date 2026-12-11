@@ -179,11 +179,18 @@
               "log": [
                 {
                   "date": "2026-12-11",
+                  "status": "Goedgekeurd",
+                  "text": "Voorbeeld: goedgekeurd via mail door Dimitri."
+                },
+                {
+                  "date": "2026-12-09",
+                  "status": "Aangepast",
                   "text": "Voorbeeld: kleur van het logo aangepast na feedback."
                 },
                 {
                   "date": "2026-12-04",
-                  "text": "Voorbeeld: eerste versie."
+                  "status": "Ter goedkeuring",
+                  "text": "Voorbeeld: eerste versie doorgestuurd."
                 }
               ]
             },

@@ -111,6 +111,11 @@
   .note{font-size:13px;padding:0 16px 10px;line-height:1.4}
   .note-label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
   .history{padding:0 0 4px}
+  .status{display:inline-block;font:600 10px var(--display);text-transform:uppercase;letter-spacing:.04em;
+          padding:3px 9px;border-radius:999px;margin:2px 0 6px}
+  .back{display:inline-flex;align-items:center;gap:12px;margin:4px 0 0}
+  .back .arrow{background:var(--grijs);width:40px;height:40px;font-size:16px}
+  .back:hover .arrow{transform:translateX(-3px)}
   .history summary{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;padding:0 16px 10px}
   .history summary:hover{color:var(--text)}
   .log-item{display:block}
@@ -165,6 +170,9 @@ const content = document.getElementById("content");
 const count = c => c.products.length === 1 ? "1 bestand" : c.products.length + " producten";
 const logItem = a => `<a class="log-item" href="${a.link || "#home"}"><span class="log-date">${fmt(a.date)}</span><span class="log-text">${a.text || ""}</span></a>`;
 
+const STATUS = { "Goedgekeurd": "salie", "Ter goedkeuring": "geel", "Aangepast": "lila" };
+const badge = a => a.status ? `<span class="status c-${STATUS[a.status] || "lila"}">${a.status === "Goedgekeurd" ? "✓ " : ""}${a.status}</span>` : "";
+
 function renderShell(){
   if (SITE.logo) document.getElementById("logo").innerHTML = `<img src="${SITE.logo}" alt="Braai BBQ">`;
   nav.innerHTML = `<a href="#home" data-id="home">Home</a>` +
@@ -206,7 +214,8 @@ function renderCategory(c){
   const tabs = c.products.length > 1
     ? `<div class="tabs">${c.products.map(p => `<a href="#${c.id}/${slug(p.name)}" data-p="${slug(p.name)}">${p.name}</a>`).join("")}</div>`
     : `<div class="tabs"></div>`;
-  content.innerHTML = tabs + `
+  const back = `<a class="back" href="#home"><span class="arrow">←</span><span class="label">Terug naar overzicht</span></a>`;
+  content.innerHTML = back + tabs + `
     <div class="grid">
       ${c.products.map(p => `
         <article class="product c-${p.color || c.color}" id="${c.id}-${slug(p.name)}">
@@ -225,9 +234,9 @@ function renderCategory(c){
                   <span><span class="label">${v.size}</span><small>${last ? "Versie " + fmt(last.date) : "Open bestand"}</small></span>
                   <span class="arrow">→</span>
                 </a>
-                ${last ? `<div class="note"><span class="note-label">Laatste aanpassing</span>${last.text || ""}</div>` : ""}
+                ${last ? `<div class="note">${badge(last)}<span class="note-label">Logboek · ${fmt(last.date)}</span>${last.text || ""}</div>` : ""}
                 ${older.length ? `<details class="history"><summary>Eerdere versies (${older.length})</summary>
-                  ${older.map(a => `<div class="note"><span class="note-label">${fmt(a.date)}</span>${a.text || ""}</div>`).join("")}
+                  ${older.map(a => `<div class="note">${badge(a)}<span class="note-label">${fmt(a.date)}</span>${a.text || ""}</div>`).join("")}
                 </details>` : ""}
               </div>`; }).join("")}
           </div>
