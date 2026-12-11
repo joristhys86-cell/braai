@@ -1,0 +1,79 @@
+media:
+  input: files
+  output: files
+
+content:
+  - name: categorieen
+    label: Categorieën en drukfiles
+    type: file
+    path: content/categorieen.json
+    fields:
+      - name: categorieen
+        label: Categorieën
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Naam categorie
+            type: string
+          - name: color
+            label: Kleur
+            type: select
+            options:
+              values: [lila, oranje, salie, geel, perzik]
+          - name: intro
+            label: Korte uitleg
+            type: text
+          - name: products
+            label: Producten
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Naam product
+                type: string
+              - name: color
+                label: Kleur
+                type: select
+                options:
+                  values: [lila, oranje, salie, geel, perzik]
+              - name: image
+                label: Preview (afbeelding)
+                type: image
+              - name: variants
+                label: Formaten / bestanden
+                type: object
+                list: true
+                fields:
+                  - name: size
+                    label: Formaat (bv. 250 ml)
+                    type: string
+                  - name: file
+                    label: Drukfile
+                    type: file
+                  - name: log
+                    label: Logboek van dit bestand
+                    type: object
+                    list: true
+                    fields:
+                      - name: date
+                        label: Datum
+                        type: date
+                      - name: text
+                        label: Wat is er aangepast?
+                        type: text
+
+  - name: site
+    label: Teksten homepagina
+    type: file
+    path: content/site.json
+    fields:
+      - name: welkom_titel
+        label: Welkomsttitel
+        type: string
+      - name: welkom_tekst
+        label: Welkomsttekst
+        type: text
+      - name: uitleg
+        label: Uitleg "Hoe werkt het"
+        type: text

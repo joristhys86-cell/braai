@@ -1,0 +1,283 @@
+{
+  "categorieen": [
+    {
+      "title": "Logo",
+      "color": "perzik",
+      "intro": "Het Braai-logo in alle uitvoeringen.",
+      "products": [
+        {
+          "name": "Logo",
+          "color": "perzik",
+          "image": "",
+          "variants": [
+            {
+              "size": "Kleur",
+              "file": "files/logo/braai-logo-kleur.pdf",
+              "log": []
+            },
+            {
+              "size": "Zwart-wit",
+              "file": "files/logo/braai-logo-zw.pdf",
+              "log": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Huisstijl",
+      "color": "salie",
+      "intro": "Alle huisstijlonderdelen: kleuren, lettertypes, iconen en andere assets.",
+      "products": [
+        {
+          "name": "Kleurenpalet",
+          "color": "salie",
+          "image": "",
+          "variants": [
+            {
+              "size": "PDF met kleurcodes",
+              "file": "files/huisstijl/kleurenpalet.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Lettertypes",
+          "color": "geel",
+          "image": "",
+          "variants": [
+            {
+              "size": "Overzicht (PDF)",
+              "file": "files/huisstijl/lettertypes.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Iconen",
+          "color": "lila",
+          "image": "",
+          "variants": [
+            {
+              "size": "SVG (zip)",
+              "file": "files/huisstijl/iconen.zip",
+              "log": []
+            },
+            {
+              "size": "PNG (zip)",
+              "file": "files/huisstijl/iconen-png.zip",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Patroon",
+          "color": "oranje",
+          "image": "",
+          "variants": [
+            {
+              "size": "PDF",
+              "file": "files/huisstijl/patroon.pdf",
+              "log": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Kruiden",
+      "color": "oranje",
+      "intro": "Etiketten voor de kruidenpotten, in 140 g en 250 g.",
+      "products": [
+        {
+          "name": "Kruiden 1",
+          "color": "oranje",
+          "image": "",
+          "variants": [
+            {
+              "size": "140 g",
+              "file": "files/kruiden/kruiden-1-140g.pdf",
+              "log": []
+            },
+            {
+              "size": "250 g",
+              "file": "files/kruiden/kruiden-1-250g.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Kruiden 2",
+          "color": "lila",
+          "image": "",
+          "variants": [
+            {
+              "size": "140 g",
+              "file": "files/kruiden/kruiden-2-140g.pdf",
+              "log": []
+            },
+            {
+              "size": "250 g",
+              "file": "files/kruiden/kruiden-2-250g.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Kruiden 3",
+          "color": "salie",
+          "image": "",
+          "variants": [
+            {
+              "size": "140 g",
+              "file": "files/kruiden/kruiden-3-140g.pdf",
+              "log": []
+            },
+            {
+              "size": "250 g",
+              "file": "files/kruiden/kruiden-3-250g.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Kruiden 4",
+          "color": "geel",
+          "image": "",
+          "variants": [
+            {
+              "size": "140 g",
+              "file": "files/kruiden/kruiden-4-140g.pdf",
+              "log": []
+            },
+            {
+              "size": "250 g",
+              "file": "files/kruiden/kruiden-4-250g.pdf",
+              "log": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sauzen",
+      "color": "lila",
+      "intro": "Etiketten voor de sausflessen, in 250 ml en 500 ml.",
+      "products": [
+        {
+          "name": "Saus 1",
+          "color": "lila",
+          "image": "",
+          "variants": [
+            {
+              "size": "250 ml",
+              "file": "files/sauzen/saus-1-250ml.pdf",
+              "log": [
+                {
+                  "date": "2026-12-11",
+                  "text": "Voorbeeld: kleur van het logo aangepast na feedback."
+                },
+                {
+                  "date": "2026-12-04",
+                  "text": "Voorbeeld: eerste versie."
+                }
+              ]
+            },
+            {
+              "size": "500 ml",
+              "file": "files/sauzen/saus-1-500ml.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Saus 2",
+          "color": "oranje",
+          "image": "",
+          "variants": [
+            {
+              "size": "250 ml",
+              "file": "files/sauzen/saus-2-250ml.pdf",
+              "log": []
+            },
+            {
+              "size": "500 ml",
+              "file": "files/sauzen/saus-2-500ml.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Saus 3",
+          "color": "salie",
+          "image": "",
+          "variants": [
+            {
+              "size": "250 ml",
+              "file": "files/sauzen/saus-3-250ml.pdf",
+              "log": []
+            },
+            {
+              "size": "500 ml",
+              "file": "files/sauzen/saus-3-500ml.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Saus 4",
+          "color": "geel",
+          "image": "",
+          "variants": [
+            {
+              "size": "250 ml",
+              "file": "files/sauzen/saus-4-250ml.pdf",
+              "log": []
+            },
+            {
+              "size": "500 ml",
+              "file": "files/sauzen/saus-4-500ml.pdf",
+              "log": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Varia",
+      "color": "geel",
+      "intro": "Overige ontwerpen, zoals de geschenkdoos.",
+      "products": [
+        {
+          "name": "Geschenkdoos",
+          "color": "perzik",
+          "image": "",
+          "variants": [
+            {
+              "size": "Drukfile",
+              "file": "files/varia/geschenkdoos.pdf",
+              "log": []
+            },
+            {
+              "size": "Stansvorm",
+              "file": "files/varia/geschenkdoos-stans.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Item 2",
+          "color": "salie",
+          "image": "",
+          "variants": [
+            {
+              "size": "Drukfile",
+              "file": "files/varia/item-2.pdf",
+              "log": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

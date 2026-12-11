@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braai BBQ – Drukfiles</title>
+<meta name="claude:search" content="Overzichtspagina met drukfiles van etiketten voor een BBQ-merk: logo, huisstijl, kruiden, sauzen en varia. Links een kolom met categorieën, rechts kleurrijke afgeronde kaarten in een bento-raster met downloadknoppen per formaat en een logboek per bestand. Een soort klantportaal of asset-bibliotheek.">
+
+<style>
+  :root{
+    --bg:#ffffff; --text:#161616; --muted:#8a8a85; --line:#e6e5e1;
+    --lila:#b8b0dc; --oranje:#e1703b; --salie:#cfdac7; --geel:#f5ef7b; --perzik:#f3cfa6; --grijs:#eeede9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);
+       font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  .layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+
+  /* ---------- Linkerkolom ---------- */
+  aside{padding:36px 24px;position:sticky;top:0;height:100vh;border-right:1px solid var(--line)}
+  .brand{font-weight:700;font-size:20px;letter-spacing:-.02em;margin:0}
+  .brand-sub{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 36px}
+  nav a{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+        padding:7px 0;font-weight:500}
+  nav a:hover{color:var(--text)}
+  nav a.active{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+  aside{display:flex;flex-direction:column;overflow:auto}
+  .log{margin-top:auto;padding-top:28px}
+  .log-title{font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin:0 0 10px}
+  .log-item{border-left:2px solid var(--text);padding:0 0 0 10px;margin-bottom:12px}
+  .log-date{font-size:11px;color:var(--muted);display:block}
+  .log-text{font-size:13px}
+  .log-all{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .log-all:hover{color:var(--text)}
+  .logbook .log-item{border-color:currentColor;margin-bottom:16px}
+  .logbook .log-date{color:inherit;opacity:.65}
+  .logbook .log-text{font-size:15px}
+
+  /* ---------- Rechterkant ---------- */
+  main{padding:36px 40px 80px;max-width:1120px}
+
+  .tabs{position:sticky;top:0;background:var(--bg);z-index:5;display:flex;flex-wrap:wrap;gap:22px;
+        justify-content:center;padding:14px 0 18px;margin-bottom:12px}
+  .tabs a{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500}
+  .tabs a:hover,.tabs a.active{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .wide{grid-column:span 2}
+
+  .tile{border-radius:18px;padding:24px;display:flex;flex-direction:column;min-height:300px;position:relative;overflow:hidden}
+  .tile-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+  .tag{font-size:10px;text-transform:uppercase;letter-spacing:.04em;border:1.5px solid currentColor;
+       border-radius:5px;padding:2px 7px;font-weight:600}
+  .icon{width:20px;height:20px;border-radius:5px;background:var(--text);display:inline-block}
+  .title{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
+  .text{font-size:15px;max-width:520px;margin:14px 0 0}
+  .tile-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:20px}
+  .label{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+  .arrow{width:46px;height:46px;border-radius:50%;background:var(--text);color:#fff;display:flex;
+         align-items:center;justify-content:center;font-size:18px;transition:transform .15s}
+  a.tile:hover .arrow{transform:translateX(3px)}
+
+  .hero .title{font-size:40px}
+
+  /* Productkaart: kleurvlak boven, preview onder */
+  .product{border-radius:18px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:80px}
+  .product .head{padding:22px 24px 26px}
+  .product .preview{position:relative;aspect-ratio:4/3;background:var(--grijs);border-radius:18px 18px 0 0;
+                    margin-top:-14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+  .product .preview img{width:100%;height:100%;object-fit:contain;padding:18px}
+  .sizes{display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--grijs)}
+  .size{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:8px 8px 8px 16px}
+  .size small{color:var(--muted);font-size:11px;display:block}
+  .size .arrow{width:38px;height:38px;font-size:15px}
+  .size-box{background:#fff;border-radius:12px}
+  .size-box .size{background:transparent}
+  .note{font-size:13px;padding:0 16px 10px;line-height:1.4}
+  .note-label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  .history{padding:0 0 4px}
+  .history summary{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;padding:0 16px 10px}
+  .history summary:hover{color:var(--text)}
+  .log-item{display:block}
+  .log-item:hover .log-text{text-decoration:underline}
+  .size:hover .arrow{transform:translateX(3px)}
+
+  .c-lila{background:var(--lila)} .c-oranje{background:var(--oranje)} .c-salie{background:var(--salie)}
+  .c-geel{background:var(--geel)} .c-perzik{background:var(--perzik)}
+
+  /* ---------- Tablet & gsm ---------- */
+  @media (max-width:960px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:700px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;padding:18px;border-right:none;border-bottom:1px solid var(--line)}
+    .brand-sub{margin-bottom:12px}
+    .log{display:none}
+    nav{display:flex;gap:18px;overflow-x:auto}
+    main{padding:16px 14px 60px}
+    .grid{grid-template-columns:1fr}
+    .wide{grid-column:auto}
+    .hero .title{font-size:30px}
+    .tabs{justify-content:flex-start;gap:16px;overflow-x:auto;flex-wrap:nowrap}
+    .tabs a{white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <p class="brand">Braai BBQ</p>
+    <p class="brand-sub">Drukfiles etiketten</p>
+    <nav id="nav"></nav>
+    <div class="log" id="log"></div>
+  </aside>
+  <main id="content"></main>
+</div>
+
+<script>
+/* Alle inhoud staat in de map "content" en wordt beheerd via Pages CMS.
+   Deze code hoef je normaal niet meer aan te passen. */
+let SITE = {}, CATEGORIES = [], AANPASSINGEN = [], LAATST_BIJGEWERKT = "";
+
+const slug = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const fmt = d => /^\d{4}-\d{2}-\d{2}/.test(d || "")
+  ? new Date(d.slice(0, 10) + "T12:00").toLocaleDateString("nl-BE", {day:"numeric", month:"long", year:"numeric"})
+  : (d || "");
+const nav = document.getElementById("nav");
+const content = document.getElementById("content");
+const count = c => c.products.length === 1 ? "1 bestand" : c.products.length + " producten";
+const logItem = a => `<a class="log-item" href="${a.link || "#home"}"><span class="log-date">${fmt(a.date)}</span><span class="log-text">${a.text || ""}</span></a>`;
+
+function renderShell(){
+  nav.innerHTML = `<a href="#home" data-id="home">Home</a>` +
+    CATEGORIES.map(c => `<a href="#${c.id}" data-id="${c.id}">${c.title}</a>`).join("");
+  document.getElementById("log").innerHTML = AANPASSINGEN.length
+    ? `<p class="log-title">Laatste aanpassingen</p>${AANPASSINGEN.slice(0, 3).map(logItem).join("")}` +
+      (AANPASSINGEN.length > 3 ? `<a class="log-all" href="#home/logboek">Alles bekijken →</a>` : "")
+    : "";
+}
+
+function renderHome(){
+  content.innerHTML = `
+    <div class="grid" style="margin-top:8px">
+      <div class="tile hero wide c-perzik">
+        <div class="tile-top"><span class="tag">Braai BBQ</span><span class="icon"></span></div>
+        <h1 class="title">${SITE.welkom_titel || ""}</h1>
+        <p class="text">${SITE.welkom_tekst || ""}</p>
+      </div>
+      <div class="tile c-geel">
+        <div class="tile-top"><span class="tag">Hoe werkt het</span></div>
+        <p class="text" style="margin-top:0;font-size:17px;font-weight:500;letter-spacing:-.01em">${SITE.uitleg || ""}</p>
+        <div class="tile-bottom"><span class="label">${LAATST_BIJGEWERKT ? "Bijgewerkt " + LAATST_BIJGEWERKT : ""}</span></div>
+      </div>
+      ${CATEGORIES.map(c => `
+        <a class="tile c-${c.color}" href="#${c.id}">
+          <div class="tile-top"><span class="tag">${count(c)}</span><span class="icon"></span></div>
+          <h2 class="title">${c.title}</h2>
+          <p class="text">${c.intro || ""}</p>
+          <div class="tile-bottom"><span class="label">Bekijk</span><span class="arrow">→</span></div>
+        </a>`).join("")}
+      <div class="tile wide c-lila logbook" id="home-logboek" style="min-height:0">
+        <div class="tile-top"><span class="tag">Logboek</span><span class="icon"></span></div>
+        <h2 class="title" style="margin-bottom:18px">Laatste aanpassingen</h2>
+        ${AANPASSINGEN.map(logItem).join("") || "<p>Nog geen aanpassingen.</p>"}
+      </div>
+    </div>`;
+}
+
+function renderCategory(c){
+  const tabs = c.products.length > 1
+    ? `<div class="tabs">${c.products.map(p => `<a href="#${c.id}/${slug(p.name)}" data-p="${slug(p.name)}">${p.name}</a>`).join("")}</div>`
+    : `<div class="tabs"></div>`;
+  content.innerHTML = tabs + `
+    <div class="grid">
+      ${c.products.map(p => `
+        <article class="product c-${p.color || c.color}" id="${c.id}-${slug(p.name)}">
+          <div class="head">
+            <div class="tile-top"><span class="tag">${c.title}</span><span class="icon"></span></div>
+            <h2 class="title">${p.name}</h2>
+          </div>
+          <div class="preview">${p.image ? `<img src="${p.image}" alt="${p.name}">` : "Geen preview"}</div>
+          <div class="sizes">
+            ${(p.variants || []).map(v => {
+              const [last, ...older] = v.log || [];
+              return `
+              <div class="size-box">
+                <a class="size" href="${v.file || "#"}" target="_blank" rel="noopener">
+                  <span><span class="label">${v.size}</span><small>${last ? "Versie " + fmt(last.date) : "Open bestand"}</small></span>
+                  <span class="arrow">→</span>
+                </a>
+                ${last ? `<div class="note"><span class="note-label">Laatste aanpassing</span>${last.text || ""}</div>` : ""}
+                ${older.length ? `<details class="history"><summary>Eerdere versies (${older.length})</summary>
+                  ${older.map(a => `<div class="note"><span class="note-label">${fmt(a.date)}</span>${a.text || ""}</div>`).join("")}
+                </details>` : ""}
+              </div>`; }).join("")}
+          </div>
+        </article>`).join("")}
+    </div>`;
+}
+
+function route(){
+  const [id, product] = (location.hash.slice(1) || "home").split("/");
+  const cat = CATEGORIES.find(c => c.id === id);
+  cat ? renderCategory(cat) : renderHome();
+  nav.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === (cat ? id : "home")));
+  content.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("active", a.dataset.p === product));
+  const el = product && document.getElementById(`${cat ? id : "home"}-${product}`);
+  el ? el.scrollIntoView({behavior:"smooth"}) : window.scrollTo(0, 0);
+}
+
+async function load(file){
+  const r = await fetch(file + "?v=" + Date.now());
+  if (!r.ok) throw new Error(file);
+  return r.json();
+}
+
+Promise.all([load("content/site.json"), load("content/categorieen.json")])
+  .then(([site, cats]) => {
+    SITE = site;
+    CATEGORIES = (cats.categorieen || []).map(c => ({ ...c, id: slug(c.title), products: c.products || [] }));
+    const byDate = (a, b) => String(b.date).localeCompare(String(a.date));
+    /* Het algemene logboek wordt opgebouwd uit de logboekjes van alle bestanden */
+    CATEGORIES.forEach(c => c.products.forEach(p => (p.variants || []).forEach(v => {
+      v.log = (v.log || []).filter(a => a.date || a.text).sort(byDate);
+      v.log.forEach(a => AANPASSINGEN.push({ date: a.date, text: `<strong>${p.name} · ${v.size}</strong> – ${a.text || ""}`,
+        link: `#${c.id}/${slug(p.name)}` }));
+    })));
+    AANPASSINGEN.sort(byDate);
+    LAATST_BIJGEWERKT = AANPASSINGEN.length ? fmt(AANPASSINGEN[0].date) : "";
+    renderShell();
+    window.addEventListener("hashchange", route);
+    route();
+  })
+  .catch(() => {
+    content.innerHTML = `<p class="text">De inhoud kon niet geladen worden. Open de pagina via GitHub Pages
+      (lokaal dubbelklikken op index.html werkt niet).</p>`;
+  });
+</script>
+</body>
+</html>
