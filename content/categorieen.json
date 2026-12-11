@@ -3,22 +3,71 @@
     {
       "title": "Logo",
       "color": "perzik",
-      "intro": "Het Braai-logo in alle uitvoeringen.",
+      "intro": "Het Braai-logo als vignet, zoals op het label en als verkort teken. Telkens in JPG, PNG en PDF.",
       "foto": "",
       "products": [
         {
-          "name": "Logo",
+          "name": "Logo als vignet",
           "color": "perzik",
-          "image": "",
+          "image": "files/home/braai-logo.png",
           "variants": [
             {
-              "size": "Kleur",
-              "file": "files/logo/braai-logo-kleur.pdf",
+              "size": "JPG (witte achtergrond)",
+              "file": "files/logo/braai-logo-vignet.jpg",
               "log": []
             },
             {
-              "size": "Zwart-wit",
-              "file": "files/logo/braai-logo-zw.pdf",
+              "size": "PNG (transparant)",
+              "file": "files/logo/braai-logo-vignet.png",
+              "log": []
+            },
+            {
+              "size": "PDF",
+              "file": "files/logo/braai-logo-vignet.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Logo zoals op het label",
+          "color": "salie",
+          "image": "",
+          "variants": [
+            {
+              "size": "JPG (witte achtergrond)",
+              "file": "files/logo/braai-logo-label.jpg",
+              "log": []
+            },
+            {
+              "size": "PNG (transparant)",
+              "file": "files/logo/braai-logo-label.png",
+              "log": []
+            },
+            {
+              "size": "PDF",
+              "file": "files/logo/braai-logo-label.pdf",
+              "log": []
+            }
+          ]
+        },
+        {
+          "name": "Verkort teken",
+          "color": "lila",
+          "image": "",
+          "variants": [
+            {
+              "size": "JPG (witte achtergrond)",
+              "file": "files/logo/braai-verkort-teken.jpg",
+              "log": []
+            },
+            {
+              "size": "PNG (transparant)",
+              "file": "files/logo/braai-verkort-teken.png",
+              "log": []
+            },
+            {
+              "size": "PDF",
+              "file": "files/logo/braai-verkort-teken.pdf",
               "log": []
             }
           ]
