@@ -133,6 +133,16 @@
   .pop-title{display:block;font:600 10px var(--display);text-transform:uppercase;letter-spacing:.05em;color:#9a9a94;
              border-top:1px solid #333;padding-top:10px;margin-bottom:6px}
   .pop-log{display:block;margin-bottom:8px;white-space:pre-line}
+  .pop-list{margin:0 0 12px;padding-left:16px}
+  .pop-list li{margin-bottom:3px}
+  .pop-list li::marker{color:#9a9a94}
+  .pop-list li span{font:600 10px var(--display);text-transform:uppercase;letter-spacing:.04em;color:#9a9a94;margin-right:8px}
+  .pop-list.poplog{margin:0}
+  .pop{white-space:normal}
+  .pop-list.poplog > li{margin-bottom:10px}
+  .pop-list b{display:inline;font:600 11px var(--display)}
+  .pop-text{display:block}
+  .pop-sub{margin:4px 0 0;padding-left:16px;list-style:disc}
   .pop-log b{display:block;font:600 11px var(--display)}
   .status-row{display:flex;align-items:center;gap:8px;padding:0 16px 12px;font:12px var(--display);color:var(--muted)}
   .status-row .status{margin:0}
@@ -371,6 +381,14 @@ const specs = v => {
   if (v.afloop || v.pdf_standard || v.druktekens) s.push(v.druktekens ? "Met druktekens" : "Zonder druktekens");
   return s.length ? `<div class="specs">${s.map(x => `<span>${x}</span>`).join("")}</div>` : "";
 };
+const esc = t => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/* Regels die met "-" beginnen worden opsommingstekens */
+const logText = t => {
+  const lines = String(t || "").split(/\n/).map(x => x.trim()).filter(Boolean);
+  const plain = lines.filter(x => !/^[-•]/.test(x)), bullets = lines.filter(x => /^[-•]/.test(x));
+  return (plain.length ? `<span class="pop-text">${plain.map(esc).join("<br>")}</span>` : "") +
+    (bullets.length ? `<ul class="pop-sub">${bullets.map(x => `<li>${esc(x.replace(/^[-•]\s*/, ""))}</li>`).join("")}</ul>` : "");
+};
 const fileName = f => decodeURIComponent(String(f || "").split("/").pop());
 const sizeBox = v => {
   const log = v.log || [], last = log[0];
@@ -387,9 +405,9 @@ const sizeBox = v => {
         <span><span class="label">${v.size}</span>
           <small class="meta" tabindex="0">${[fileKind(v.file), fileVersion(v.file)].filter(Boolean).join(" · ")} <span class="i">i</span>
             <span class="pop" role="tooltip">
-              <dl>${rows.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>
+              <ul class="pop-list">${rows.map(([k, x]) => `<li><span>${k}</span>${x}</li>`).join("")}</ul>
               <span class="pop-title">Logboek</span>
-              ${log.length ? log.map(a => `<span class="pop-log"><b>${fmt(a.date)}${a.status ? " · " + a.status : ""}</b>${a.text || ""}</span>`).join("")
+              ${log.length ? `<ul class="pop-list poplog">${log.map(a => `<li><b>${fmt(a.date)}${a.status ? " · " + a.status : ""}</b>${logText(a.text)}</li>`).join("")}</ul>`
                 : `<span class="pop-log">Nog geen aanpassingen genoteerd.</span>`}
             </span>
           </small>
