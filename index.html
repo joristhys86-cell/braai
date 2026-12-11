@@ -330,12 +330,16 @@ function renderHome(){
 }
 
 const fileTab = n => n === 1 ? "1 bestand" : n + " formaten";
+const fileKind = f => {
+  const ext = String(f || "").split("?")[0].split(".").pop().toLowerCase();
+  return { pdf: "Drukklare PDF", jpg: "JPG", jpeg: "JPG", png: "PNG", zip: "ZIP", svg: "SVG" }[ext] || "Download";
+};
 const sizeBox = v => {
   const [last, ...older] = v.log || [];
   return `
     <div class="size-box">
       <a class="size" href="${v.file || "#"}" target="_blank" rel="noopener">
-        <span><span class="label">${v.size}</span><small>${last ? "Versie " + fmt(last.date) : "Open bestand"}</small></span>
+        <span><span class="label">${v.size}</span><small>${fileKind(v.file)}${last ? " · versie " + fmt(last.date) : ""}</small></span>
         <span class="arrow">→</span>
       </a>
       ${last ? `<div class="note">${badge(last)}<span class="note-label">Logboek · ${fmt(last.date)}</span>${last.text || ""}</div>` : ""}
