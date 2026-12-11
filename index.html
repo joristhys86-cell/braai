@@ -134,6 +134,12 @@
   .pill-btn:hover{background:var(--text);color:#fff}
   .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
   .swatch{background:#fff;border-radius:12px;overflow:hidden}
+  .swatches.main{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .swatches.main .chip{aspect-ratio:2/1}
+  .swatches.small{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .swatches.small .chip{aspect-ratio:2/1}
+  .sub{font:600 11px var(--display);text-transform:uppercase;letter-spacing:.05em;margin:22px 4px 10px}
+  .body > .sub:first-child{margin-top:6px}
   .chip{aspect-ratio:3/2;border-bottom:1px solid var(--line)}
   .swatch-body{padding:12px 14px 14px}
   .swatch dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 12px;font:13px var(--font)}
@@ -318,7 +324,7 @@ function renderCategory(c){
 
 let HS = {};
 const hsParts = () => [
-  ["kleuren", "Kleuren", (HS.kleuren || []).length],
+  ["kleuren", "Kleuren", (HS.hoofdkleuren || []).length + (HS.productkleuren || []).length],
   ["lettertypes", "Lettertypes", (HS.lettertypes || []).length],
   ["rays", "Rays", (HS.rays && (HS.rays.variants || []).length) ? 1 : 0],
   ["mascottes-kruiden", "Mascottes kruiden", (HS.mascottes_kruiden || []).length],
@@ -328,6 +334,21 @@ const hsParts = () => [
 function copyHex(btn){
   try { navigator.clipboard.writeText(btn.dataset.hex).then(() => { btn.textContent = "Gekopieerd"; setTimeout(() => btn.textContent = "Kopieer HEX", 1400); }); } catch (e) {}
 }
+
+const swatch = (k, name) => `
+  <div class="swatch">
+    <div class="chip" style="background:${k.hex}"></div>
+    <div class="swatch-body">
+      <span class="label">${name || ""}</span>
+      <dl>
+        <dt>HEX</dt><dd>${k.hex || ""}</dd>
+        <dt>RGB</dt><dd>${k.rgb || ""}</dd>
+        ${k.cmyk ? `<dt>CMYK</dt><dd>${k.cmyk}</dd>` : ""}
+        ${k.pantone ? `<dt>Pantone</dt><dd>${k.pantone}</dd>` : ""}
+      </dl>
+      <button class="pill-btn" data-hex="${k.hex}" onclick="copyHex(this)">Kopieer HEX</button>
+    </div>
+  </div>`;
 
 function renderHuisstijl(c){
   const id = k => `${c.id}-${k}`;
@@ -346,21 +367,17 @@ function renderHuisstijl(c){
       </div>`).join("")}</div>`, "full");
 
   content.innerHTML = back + tabsBar(c.id, parts.map(p => [p[0], p[1]])) + `<div class="grid">
-    ${has("kleuren") ? section(id("kleuren"), "perzik", `${HS.kleuren.length} kleuren`, "Kleurenpalet", `
-      <div class="swatches">${HS.kleuren.map(k => `
-        <div class="swatch">
-          <div class="chip" style="background:${k.hex}"></div>
-          <div class="swatch-body">
-            <span class="label">${k.naam || ""}</span>
-            <dl>
-              <dt>HEX</dt><dd>${k.hex || ""}</dd>
-              <dt>RGB</dt><dd>${k.rgb || ""}</dd>
-              ${k.cmyk ? `<dt>CMYK</dt><dd>${k.cmyk}</dd>` : ""}
-              ${k.pantone ? `<dt>Pantone</dt><dd>${k.pantone}</dd>` : ""}
-            </dl>
-            <button class="pill-btn" data-hex="${k.hex}" onclick="copyHex(this)">Kopieer HEX</button>
-          </div>
-        </div>`).join("")}</div>`, "full") : ""}
+    ${has("kleuren") ? section(id("kleuren"), "perzik",
+      `${(HS.hoofdkleuren || []).length + (HS.productkleuren || []).length} kleuren`, "Kleurenpalet", `
+      ${(HS.hoofdkleuren || []).length ? `
+        <h3 class="sub">Hoofdkleuren</h3>
+        <div class="swatches main">${HS.hoofdkleuren.map(k => swatch(k, k.naam)).join("")}</div>` : ""}
+      ${["Kruiden", "Sauzen"].map(g => {
+        const list = (HS.productkleuren || []).filter(k => (k.groep || "Kruiden") === g);
+        return list.length ? `
+          <h3 class="sub">Extra kleur per ${g === "Kruiden" ? "kruid" : "saus"}</h3>
+          <div class="swatches small">${list.map(k => swatch(k, k.product)).join("")}</div>` : "";
+      }).join("")}`, "full") : ""}
     ${has("lettertypes") ? section(id("lettertypes"), "salie", `${HS.lettertypes.length} lettertypes`, "Lettertypes", `
       <div class="fonts">${HS.lettertypes.map(f => `
         <div class="font-row">

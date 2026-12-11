@@ -108,13 +108,38 @@ content:
     type: file
     path: content/huisstijl.json
     fields:
-      - name: kleuren
-        label: Kleurenpalet
+      - name: hoofdkleuren
+        label: Hoofdkleuren
         type: object
         list: true
         fields:
           - name: naam
             label: Naam kleur
+            type: string
+          - name: hex
+            label: HEX (bv. #E1703B)
+            type: string
+          - name: rgb
+            label: RGB (bv. 225, 112, 59)
+            type: string
+          - name: cmyk
+            label: CMYK (optioneel)
+            type: string
+          - name: pantone
+            label: Pantone (optioneel)
+            type: string
+      - name: productkleuren
+        label: Extra kleur per kruid of saus
+        type: object
+        list: true
+        fields:
+          - name: groep
+            label: Kruiden of sauzen?
+            type: select
+            options:
+              values: [Kruiden, Sauzen]
+          - name: product
+            label: Naam kruid of saus
             type: string
           - name: hex
             label: HEX (bv. #E1703B)
