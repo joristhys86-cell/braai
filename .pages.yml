@@ -24,6 +24,9 @@ content:
           - name: intro
             label: Korte uitleg
             type: text
+          - name: foto
+            label: Foto op de homepagina
+            type: image
           - name: products
             label: Producten
             type: object
@@ -68,6 +71,9 @@ content:
     type: file
     path: content/site.json
     fields:
+      - name: logo
+        label: Logo (linksboven)
+        type: image
       - name: welkom_titel
         label: Welkomsttitel
         type: string
@@ -75,5 +81,11 @@ content:
         label: Welkomsttekst
         type: text
       - name: uitleg
-        label: Uitleg "Hoe werkt het"
+        label: Uitleg
         type: text
+      - name: foto
+        label: Foto naast de verwelkoming
+        type: image
+      - name: foto_2
+        label: Foto onderaan het raster
+        type: image

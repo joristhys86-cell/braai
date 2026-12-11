@@ -1,5 +1,8 @@
 {
+  "logo": "files/home/braai-logo.png",
   "welkom_titel": "Welkom bij de drukfiles van Braai BBQ",
   "welkom_tekst": "Hier staan altijd de meest recente versies van alle etiketten. Zo kijken we allemaal naar hetzelfde bestand.",
-  "uitleg": "Kies links een categorie. Bovenaan spring je meteen naar het juiste product. Per formaat download of bekijk je de PDF."
+  "uitleg": "Kies links een categorie. Bovenaan spring je meteen naar het juiste product. Per formaat download of bekijk je de PDF.",
+  "foto": "files/home/braai-dimitri.jpg",
+  "foto_2": ""
 }

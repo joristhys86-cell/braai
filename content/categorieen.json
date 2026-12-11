@@ -4,6 +4,7 @@
       "title": "Logo",
       "color": "perzik",
       "intro": "Het Braai-logo in alle uitvoeringen.",
+      "foto": "",
       "products": [
         {
           "name": "Logo",
@@ -28,6 +29,7 @@
       "title": "Huisstijl",
       "color": "salie",
       "intro": "Alle huisstijlonderdelen: kleuren, lettertypes, iconen en andere assets.",
+      "foto": "",
       "products": [
         {
           "name": "Kleurenpalet",
@@ -88,6 +90,7 @@
       "title": "Kruiden",
       "color": "oranje",
       "intro": "Etiketten voor de kruidenpotten, in 140 g en 250 g.",
+      "foto": "",
       "products": [
         {
           "name": "Kruiden 1",
@@ -163,6 +166,7 @@
       "title": "Sauzen",
       "color": "lila",
       "intro": "Etiketten voor de sausflessen, in 250 ml en 500 ml.",
+      "foto": "",
       "products": [
         {
           "name": "Saus 1",
@@ -247,6 +251,7 @@
       "title": "Varia",
       "color": "geel",
       "intro": "Overige ontwerpen, zoals de geschenkdoos.",
+      "foto": "",
       "products": [
         {
           "name": "Geschenkdoos",
