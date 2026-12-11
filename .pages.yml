@@ -81,6 +81,9 @@ content:
     type: file
     path: content/site.json
     fields:
+      - name: paswoord
+        label: Paswoord voordeur (leeg = geen voordeur)
+        type: string
       - name: logo
         label: Logo (linksboven)
         type: image

@@ -111,6 +111,21 @@
   .note{font-size:13px;padding:0 16px 10px;line-height:1.4}
   .note-label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
   .history{padding:0 0 4px}
+  body.locked .layout{display:none}
+  .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f3f1eb}
+  .gate[hidden]{display:none}
+  .gate-card{background:var(--perzik);border-radius:18px;padding:36px 32px 32px;width:100%;max-width:420px;display:flex;flex-direction:column}
+  .gate-logo img{width:96px;height:auto;display:block;margin-bottom:22px}
+  .gate-card .title{font-size:34px;margin-bottom:10px}
+  .gate-card .text{margin:0 0 22px}
+  .gate-card input[type=password]{font:16px var(--font);padding:13px 16px;border:0;border-radius:12px;margin:8px 0 12px;background:#fff;outline:none}
+  .gate-card input[type=password]:focus{box-shadow:0 0 0 2px var(--text)}
+  .gate-remember{font-size:14px;display:flex;gap:8px;align-items:center}
+  .gate-error{color:#9b2c1a;font:600 13px var(--display);margin:12px 0 0}
+  .gate-btn{margin-top:22px;display:flex;justify-content:space-between;align-items:center;background:var(--text);color:#fff;border:0;
+            border-radius:999px;padding:6px 6px 6px 22px;cursor:pointer}
+  .gate-btn .arrow{width:40px;height:40px;font-size:16px}
+  .gate-btn:hover .arrow{transform:translateX(3px)}
   .full{grid-column:1/-1} .span2{grid-column:span 2}
   .product.full .head{min-height:0}
   .product .body{background:var(--grijs);padding:14px;flex:1}
@@ -180,6 +195,18 @@
 </style>
 </head>
 <body>
+<div class="gate" id="gate" hidden>
+  <form class="gate-card" id="gate-form" autocomplete="off">
+    <div class="gate-logo" id="gate-logo"></div>
+    <h1 class="title">Welkom</h1>
+    <p class="text">Deze pagina is enkel voor Braai BBQ. Vul het paswoord in om verder te gaan.</p>
+    <label class="label" for="gate-pw">Paswoord</label>
+    <input id="gate-pw" type="password" required>
+    <label class="gate-remember"><input type="checkbox" id="gate-remember" checked> Onthoud mij op dit toestel</label>
+    <p class="gate-error" id="gate-error" hidden>Dat paswoord klopt niet. Probeer opnieuw.</p>
+    <button class="gate-btn" type="submit"><span class="label">Binnengaan</span><span class="arrow">→</span></button>
+  </form>
+</div>
 <div class="layout">
   <aside>
     <a class="logo" href="#home" id="logo"><p class="brand">Braai BBQ</p></a>
@@ -360,6 +387,36 @@ function route(){
   el ? el.scrollIntoView({behavior:"smooth"}) : window.scrollTo(0, 0);
 }
 
+/* Voordeur: een eenvoudig paswoord. Dit houdt toevallige bezoekers tegen,
+   maar is geen echte beveiliging (de bestanden zelf blijven openbaar). */
+const KEY = "braai-toegang";
+const store = {
+  get(){ try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch (e) { return null; } },
+  set(v, keep){ try { (keep ? localStorage : sessionStorage).setItem(KEY, v); } catch (e) {} }
+};
+function openGate(start){
+  const pw = String(SITE.paswoord || "");
+  if (!pw || store.get() === pw) return start();
+  document.body.classList.add("locked");
+  const gate = document.getElementById("gate");
+  gate.hidden = false;
+  if (SITE.logo) document.getElementById("gate-logo").innerHTML = `<img src="${SITE.logo}" alt="Braai BBQ">`;
+  const input = document.getElementById("gate-pw");
+  input.focus();
+  document.getElementById("gate-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (input.value.trim() === pw) {
+      store.set(pw, document.getElementById("gate-remember").checked);
+      gate.hidden = true;
+      document.body.classList.remove("locked");
+      start();
+    } else {
+      document.getElementById("gate-error").hidden = false;
+      input.select();
+    }
+  });
+}
+
 async function load(file){
   const r = await fetch(file + "?v=" + Date.now());
   if (!r.ok) throw new Error(file);
@@ -385,9 +442,8 @@ Promise.all([load("content/site.json"), load("content/categorieen.json"), load("
     });
     AANPASSINGEN.sort(byDate);
     LAATST_BIJGEWERKT = AANPASSINGEN.length ? fmt(AANPASSINGEN[0].date) : "";
-    renderShell();
-    window.addEventListener("hashchange", route);
-    route();
+    const start = () => { renderShell(); window.addEventListener("hashchange", route); route(); };
+    openGate(start);
   })
   .catch(() => {
     content.innerHTML = `<p class="text">De inhoud kon niet geladen worden. Open de pagina via GitHub Pages
