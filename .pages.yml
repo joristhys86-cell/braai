@@ -108,6 +108,25 @@ content:
     type: file
     path: content/huisstijl.json
     fields:
+      - name: omslag
+        label: Foto's op de mapjes
+        type: object
+        fields:
+          - name: kleuren
+            label: Mapje Kleuren (leeg = kleurstroken)
+            type: image
+          - name: lettertypes
+            label: Mapje Lettertypes
+            type: image
+          - name: rays
+            label: Mapje Rays
+            type: image
+          - name: mascottes-kruiden
+            label: Mapje Mascottes kruiden
+            type: image
+          - name: mascottes-sauzen
+            label: Mapje Mascottes sauzen
+            type: image
       - name: hoofdkleuren
         label: Hoofdkleuren
         type: object

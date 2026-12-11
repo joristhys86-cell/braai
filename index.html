@@ -96,6 +96,9 @@
   .cat .preview:not(.has-img) .overlay{color:var(--text)}
   .cat:hover .arrow{transform:translateX(3px)}
   .cat .text{margin:10px 0 0}
+  .stripes{position:absolute;inset:0;display:flex}
+  .stripes span{flex:1}
+  .cat .preview.contain img{object-fit:contain;padding:18px}
 
   /* Productkaart: kleurvlak boven, preview onder */
   .product{border-radius:0 18px 18px 18px;overflow:visible;display:flex;flex-direction:column;scroll-margin-top:110px;position:relative;margin-top:30px}
@@ -319,8 +322,8 @@ const back = `<a class="back" href="#home"><span class="arrow">←</span><span c
 const tabsBar = (cid, items) => `<div class="tabs">${items.length > 1
   ? items.map(([key, name]) => `<a href="#${cid}/${key}" data-p="${key}">${name}</a>`).join("") : ""}</div>`;
 
-function renderCategory(c){
-  if (c.type === "huisstijl") return renderHuisstijl(c);
+function renderCategory(c, sub){
+  if (c.type === "huisstijl") return renderHuisstijl(c, sub);
   content.innerHTML = back + tabsBar(c.id, c.products.map(p => [slug(p.name), p.name])) + `
     <div class="grid">${c.products.map(p => productCard(`${c.id}-${slug(p.name)}`, p, c.color)).join("")}</div>`;
 }
@@ -353,10 +356,47 @@ const swatch = (k, name) => `
     </div>
   </div>`;
 
-function renderHuisstijl(c){
-  const id = k => `${c.id}-${k}`;
+const hsCover = key => {
+  const src = (HS.omslag || {})[key];
+  if (src) return { cls: " has-img", html: `<img src="${src}" alt="">` };
+  if (key === "kleuren") {
+    const cols = [...(HS.hoofdkleuren || []), ...(HS.productkleuren || [])].map(k => k.hex).filter(Boolean);
+    return { cls: " has-img", html: `<div class="stripes">${cols.map(x => `<span style="background:${x}"></span>`).join("")}</div>` };
+  }
+  const first = key === "mascottes-kruiden" ? (HS.mascottes_kruiden || [])[0]
+              : key === "mascottes-sauzen" ? (HS.mascottes_sauzen || [])[0]
+              : key === "rays" ? HS.rays : null;
+  if (first && first.image) return { cls: " has-img contain", html: `<img src="${first.image}" alt="">` };
+  return { cls: "", html: "Foto" };
+};
+const HS_INFO = {
+  "kleuren": ["perzik", "Het kleurenpalet: de hoofdkleuren en de extra kleur per kruid en saus."],
+  "lettertypes": ["salie", "De lettertypes van de huisstijl, met een link naar de aankooppagina."],
+  "rays": ["lila", "De set Rays om te downloaden."],
+  "mascottes-kruiden": ["oranje", "De prent van elk kruid, in JPG en PNG."],
+  "mascottes-sauzen": ["geel", "De prent van elke saus, in JPG en PNG."]
+};
+const hsTab = (key, n) => key === "kleuren" ? `${n} kleuren` : key === "lettertypes" ? `${n} lettertypes`
+  : key === "rays" ? "Download" : `${n} prenten`;
+
+function renderHuisstijl(c, sub){
   const parts = hsParts();
-  const has = k => parts.some(p => p[0] === k);
+  if (!sub || !parts.some(p => p[0] === sub)) {
+    content.innerHTML = back + `<div class="tabs"></div><div class="grid">${parts.map(([key, name, n]) => {
+      const [color, intro] = HS_INFO[key]; const cov = hsCover(key);
+      return `
+        <a class="product cat c-${color}" href="#${c.id}/${key}">
+          <span class="ftab">${hsTab(key, n)}</span>
+          <div class="head"><h2 class="title">${name}</h2><p class="text">${intro}</p></div>
+          <div class="preview${cov.cls}">${cov.html}
+            <div class="overlay"><span></span><span class="arrow">→</span></div>
+          </div>
+        </a>`; }).join("")}</div>`;
+    return;
+  }
+  const id = k => `${c.id}-${k}`;
+  const backHs = `<a class="back" href="#${c.id}"><span class="arrow">←</span><span class="label">Terug naar ${c.title}</span></a>`;
+  const tabs = `<div class="tabs">${parts.map(([key, name]) => `<a href="#${c.id}/${key}" data-p="${key}">${name}</a>`).join("")}</div>`;
   const prints = (list, key, color, title) => section(id(key), color, `${list.length} prenten`, title, `
     <div class="prints">${list.map(m => `
       <div class="print">
@@ -368,9 +408,8 @@ function renderHuisstijl(c){
           </div>
         </div>
       </div>`).join("")}</div>`, "full");
-
-  content.innerHTML = back + tabsBar(c.id, parts.map(p => [p[0], p[1]])) + `<div class="grid">
-    ${has("kleuren") ? section(id("kleuren"), "perzik",
+  let body = "";
+  if (sub === "kleuren") body = section(id("kleuren"), "perzik",
       `${(HS.hoofdkleuren || []).length + (HS.productkleuren || []).length} kleuren`, "Kleurenpalet", `
       ${(HS.hoofdkleuren || []).length ? `
         <h3 class="sub">Hoofdkleuren</h3>
@@ -380,8 +419,8 @@ function renderHuisstijl(c){
         return list.length ? `
           <h3 class="sub">Extra kleur per ${g === "Kruiden" ? "kruid" : "saus"}</h3>
           <div class="swatches small">${list.map(k => swatch(k, k.product)).join("")}</div>` : "";
-      }).join("")}`, "full") : ""}
-    ${has("lettertypes") ? section(id("lettertypes"), "salie", `${HS.lettertypes.length} lettertypes`, "Lettertypes", `
+      }).join("")}`, "full");
+  if (sub === "lettertypes") body = section(id("lettertypes"), "salie", `${HS.lettertypes.length} lettertypes`, "Lettertypes", `
       <div class="fonts">${HS.lettertypes.map(f => `
         <div class="font-row">
           <div>
@@ -390,20 +429,20 @@ function renderHuisstijl(c){
             ${f.voorbeeld ? `<img class="font-sample" src="${f.voorbeeld}" alt="Voorbeeld ${f.naam}">` : ""}
           </div>
           ${f.link ? `<a class="site-link" href="${f.link}" target="_blank" rel="noopener"><span class="label">Lettertype kopen</span><span class="arrow">→</span></a>` : ""}
-        </div>`).join("")}</div>`, "span2") : ""}
-    ${has("rays") ? productCard(id("rays"), { name: "Rays", ...HS.rays }, "lila") : ""}
-    ${has("mascottes-kruiden") ? prints(HS.mascottes_kruiden, "mascottes-kruiden", "oranje", "Mascottes kruiden") : ""}
-    ${has("mascottes-sauzen") ? prints(HS.mascottes_sauzen, "mascottes-sauzen", "geel", "Mascottes sauzen") : ""}
-  </div>`;
+        </div>`).join("")}</div>`, "full");
+  if (sub === "rays") body = productCard(id("rays"), { name: "Rays", ...HS.rays }, "lila");
+  if (sub === "mascottes-kruiden") body = prints(HS.mascottes_kruiden, "mascottes-kruiden", "oranje", "Mascottes kruiden");
+  if (sub === "mascottes-sauzen") body = prints(HS.mascottes_sauzen, "mascottes-sauzen", "geel", "Mascottes sauzen");
+  content.innerHTML = backHs + tabs + `<div class="grid">${body}</div>`;
 }
 
 function route(){
   const [id, product] = (location.hash.slice(1) || "home").split("/");
   const cat = CATEGORIES.find(c => c.id === id);
-  cat ? renderCategory(cat) : renderHome();
+  cat ? renderCategory(cat, product) : renderHome();
   nav.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === (cat ? id : "home")));
   content.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("active", a.dataset.p === product));
-  const el = product && document.getElementById(`${cat ? id : "home"}-${product}`);
+  const el = product && !(cat && cat.type === "huisstijl") && document.getElementById(`${cat ? id : "home"}-${product}`);
   el ? el.scrollIntoView({behavior:"smooth"}) : window.scrollTo(0, 0);
 }
 
