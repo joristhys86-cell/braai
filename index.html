@@ -114,6 +114,45 @@
   .note{font-size:13px;padding:0 16px 10px;line-height:1.4}
   .note-label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
   .history{padding:0 0 4px}
+  /* Detailpagina's kleuren en lettertypes */
+  .detail{max-width:1120px;padding-top:10px}
+  .page-head{padding:18px 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .page-head .title{font-size:40px}
+  .page-head .text{color:var(--muted);margin-top:10px}
+  .detail .sub{margin:34px 0 14px}
+  .big-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .big-color{min-height:240px;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;
+             box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .big-color.light{color:#fff}
+  .big-name{font:600 26px/1.1 var(--display);letter-spacing:-.02em}
+  .codes{display:flex;flex-wrap:wrap;gap:8px}
+  .code{font:14px var(--font);color:inherit;background:rgba(255,255,255,.22);border:1px solid currentColor;border-radius:999px;
+        padding:6px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline;position:relative}
+  .code span{font:600 10px var(--display);text-transform:uppercase;letter-spacing:.05em;opacity:.7}
+  .code:hover{background:var(--text);color:#fff;border-color:var(--text)}
+  .code.copied::after{content:"Gekopieerd";position:absolute;left:50%;bottom:calc(100% + 6px);translate:-50% 0;background:var(--text);color:#fff;
+        font:600 10px var(--display);text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:6px;white-space:nowrap}
+  .color-list{border-top:1px solid var(--line)}
+  .color-row{display:grid;grid-template-columns:56px minmax(120px,220px) 1fr;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .color-row .code{border-color:var(--line);background:#fff}
+  .color-row .code:hover{border-color:var(--text)}
+  .dot{width:56px;height:56px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .row-name{font:600 16px var(--display)}
+  .specimens{display:flex;flex-direction:column}
+  .specimen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding:32px 0;border-bottom:1px solid var(--line)}
+  .spec-visual{background:var(--grijs);border-radius:18px;min-height:220px;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+  .spec-visual img{max-width:100%;max-height:260px}
+  .spec-aa{font:600 120px/1 var(--display);letter-spacing:-.04em;color:var(--muted)}
+  .spec-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 20px}
+  .spec-meta dt{font:600 10px/2 var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .spec-meta dd{margin:0}
+  @media (max-width:700px){
+    .page-head .title{font-size:30px}
+    .color-row{grid-template-columns:44px 1fr}
+    .color-row .codes{grid-column:1/-1}
+    .dot{width:44px;height:44px}
+    .specimen{grid-template-columns:1fr;gap:18px}
+  }
   body.locked .layout{display:none}
   .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f3f1eb}
   .gate[hidden]{display:none}
@@ -379,6 +418,21 @@ const HS_INFO = {
 const hsTab = (key, n) => key === "kleuren" ? `${n} kleuren` : key === "lettertypes" ? `${n} lettertypes`
   : key === "rays" ? "Download" : `${n} prenten`;
 
+const ink = hex => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim()); if (!m) return "dark";
+  const n = parseInt(m[1], 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "dark" : "light";
+};
+const codes = k => [["HEX", k.hex], ["RGB", k.rgb], ["CMYK", k.cmyk], ["Pantone", k.pantone]]
+  .filter(x => x[1]).map(([l, v]) => `<button class="code" data-copy="${v}" onclick="copyCode(this)"><span>${l}</span>${v}</button>`).join("");
+function copyCode(btn){
+  try {
+    navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+      btn.classList.add("copied"); setTimeout(() => btn.classList.remove("copied"), 1200);
+    });
+  } catch (e) {}
+}
+
 function renderHuisstijl(c, sub){
   const parts = hsParts();
   if (!sub || !parts.some(p => p[0] === sub)) {
@@ -409,31 +463,45 @@ function renderHuisstijl(c, sub){
         </div>
       </div>`).join("")}</div>`, "full");
   let body = "";
-  if (sub === "kleuren") body = section(id("kleuren"), "perzik",
-      `${(HS.hoofdkleuren || []).length + (HS.productkleuren || []).length} kleuren`, "Kleurenpalet", `
-      ${(HS.hoofdkleuren || []).length ? `
-        <h3 class="sub">Hoofdkleuren</h3>
-        <div class="swatches main">${HS.hoofdkleuren.map(k => swatch(k, k.naam)).join("")}</div>` : ""}
+  const head = (title, intro) => `<header class="page-head"><h1 class="title">${title}</h1><p class="text">${intro}</p></header>`;
+  if (sub === "kleuren") {
+    const main = HS.hoofdkleuren || [], prod = HS.productkleuren || [];
+    body = head("Kleurenpalet", "De twee hoofdkleuren vormen de basis. Elk kruid en elke saus krijgt daarnaast een eigen extra kleur op het label. Klik op een code om ze te kopiëren.") + `
+      ${main.length ? `<h3 class="sub">Hoofdkleuren</h3>
+      <div class="big-colors">${main.map(k => `
+        <div class="big-color ${ink(k.hex)}" style="background:${k.hex}">
+          <span class="big-name">${k.naam || ""}</span>
+          <div class="codes">${codes(k)}</div>
+        </div>`).join("")}</div>` : ""}
       ${["Kruiden", "Sauzen"].map(g => {
-        const list = (HS.productkleuren || []).filter(k => (k.groep || "Kruiden") === g);
-        return list.length ? `
-          <h3 class="sub">Extra kleur per ${g === "Kruiden" ? "kruid" : "saus"}</h3>
-          <div class="swatches small">${list.map(k => swatch(k, k.product)).join("")}</div>` : "";
-      }).join("")}`, "full");
-  if (sub === "lettertypes") body = section(id("lettertypes"), "salie", `${HS.lettertypes.length} lettertypes`, "Lettertypes", `
-      <div class="fonts">${HS.lettertypes.map(f => `
-        <div class="font-row">
-          <div>
+        const list = prod.filter(k => (k.groep || "Kruiden") === g);
+        return list.length ? `<h3 class="sub">Extra kleur per ${g === "Kruiden" ? "kruid" : "saus"}</h3>
+          <div class="color-list">${list.map(k => `
+            <div class="color-row">
+              <span class="dot" style="background:${k.hex}"></span>
+              <span class="row-name">${k.product || ""}</span>
+              <div class="codes">${codes(k)}</div>
+            </div>`).join("")}</div>` : "";
+      }).join("")}`;
+  }
+  if (sub === "lettertypes") body = head("Lettertypes", "De lettertypes van de huisstijl en waarvoor ze gebruikt worden. Via de knop kom je bij de aankooppagina.") + `
+      <div class="specimens">${(HS.lettertypes || []).map(f => `
+        <div class="specimen">
+          <div class="spec-visual">${f.voorbeeld ? `<img src="${f.voorbeeld}" alt="Voorbeeld ${f.naam}">` : `<span class="spec-aa">Aa</span>`}</div>
+          <div class="spec-info">
             <span class="font-name">${f.naam || ""}</span>
-            <span class="font-use">${f.gebruik || ""}</span>
-            ${f.voorbeeld ? `<img class="font-sample" src="${f.voorbeeld}" alt="Voorbeeld ${f.naam}">` : ""}
+            <dl class="spec-meta">
+              ${f.gebruik ? `<dt>Gebruik</dt><dd>${f.gebruik}</dd>` : ""}
+              ${f.gewichten ? `<dt>Gewichten</dt><dd>${f.gewichten}</dd>` : ""}
+            </dl>
+            ${f.link ? `<a class="site-link" href="${f.link}" target="_blank" rel="noopener"><span class="label">Lettertype kopen</span><span class="arrow">→</span></a>` : ""}
           </div>
-          ${f.link ? `<a class="site-link" href="${f.link}" target="_blank" rel="noopener"><span class="label">Lettertype kopen</span><span class="arrow">→</span></a>` : ""}
-        </div>`).join("")}</div>`, "full");
+        </div>`).join("")}</div>`;
+  const wrapGrid = !["kleuren", "lettertypes"].includes(sub);
   if (sub === "rays") body = productCard(id("rays"), { name: "Rays", ...HS.rays }, "lila");
   if (sub === "mascottes-kruiden") body = prints(HS.mascottes_kruiden, "mascottes-kruiden", "oranje", "Mascottes kruiden");
   if (sub === "mascottes-sauzen") body = prints(HS.mascottes_sauzen, "mascottes-sauzen", "geel", "Mascottes sauzen");
-  content.innerHTML = backHs + tabs + `<div class="grid">${body}</div>`;
+  content.innerHTML = backHs + tabs + (wrapGrid ? `<div class="grid">${body}</div>` : `<div class="detail">${body}</div>`);
 }
 
 function route(){

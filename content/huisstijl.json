@@ -92,12 +92,14 @@
     {
       "naam": "Lettertype 1 (voorbeeld)",
       "gebruik": "Titels en productnamen",
+      "gewichten": "",
       "voorbeeld": "",
       "link": ""
     },
     {
       "naam": "Lettertype 2 (voorbeeld)",
       "gebruik": "Lopende tekst en ingrediënten",
+      "gewichten": "",
       "voorbeeld": "",
       "link": ""
     }

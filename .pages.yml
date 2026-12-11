@@ -183,8 +183,11 @@ content:
           - name: gebruik
             label: Waarvoor gebruikt?
             type: string
+          - name: gewichten
+            label: Gewichten (bv. Regular, Bold)
+            type: string
           - name: voorbeeld
-            label: Voorbeeldafbeelding (optioneel)
+            label: Voorbeeldafbeelding (bv. alfabet in het lettertype)
             type: image
           - name: link
             label: Link naar aankooppagina
