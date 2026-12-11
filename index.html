@@ -114,6 +114,28 @@
   .note{font-size:13px;padding:0 16px 10px;line-height:1.4}
   .note-label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
   .history{padding:0 0 4px}
+  /* Beeld over de volle breedte van het mapje */
+  .product .preview img{object-fit:cover;padding:0}
+  .product.fit-contain .preview img{object-fit:contain;padding:18px}
+  /* Info bij hover over de versie */
+  .product > .sizes{overflow:visible}
+  .size-box{position:relative}
+  .meta{position:relative;cursor:help;outline:none}
+  .meta .i{display:inline-flex;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;font:600 9px/1 var(--display);
+           align-items:center;justify-content:center;margin-left:3px;vertical-align:1px}
+  .pop{display:none;position:absolute;left:-16px;bottom:calc(100% + 10px);width:280px;background:#161616;color:#fff;border-radius:12px;
+       padding:14px 16px;z-index:30;font:13px/1.45 var(--font);box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:left;cursor:default}
+  .pop::after{content:"";position:absolute;left:28px;top:100%;border:7px solid transparent;border-top-color:#161616}
+  .meta:hover .pop,.meta:focus .pop,.meta:focus-within .pop{display:block}
+  .pop dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 12px}
+  .pop dt{font:600 10px/1.9 var(--display);text-transform:uppercase;letter-spacing:.04em;color:#9a9a94}
+  .pop dd{margin:0;overflow-wrap:anywhere}
+  .pop-title{display:block;font:600 10px var(--display);text-transform:uppercase;letter-spacing:.05em;color:#9a9a94;
+             border-top:1px solid #333;padding-top:10px;margin-bottom:6px}
+  .pop-log{display:block;margin-bottom:8px;white-space:pre-line}
+  .pop-log b{display:block;font:600 11px var(--display)}
+  .status-row{display:flex;align-items:center;gap:8px;padding:0 16px 12px;font:12px var(--display);color:var(--muted)}
+  .status-row .status{margin:0}
   .specs{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
   .specs span{font:600 10px var(--display);text-transform:uppercase;letter-spacing:.04em;background:var(--grijs);border-radius:999px;padding:4px 9px}
   /* Detailpagina's kleuren en lettertypes */
@@ -349,19 +371,33 @@ const specs = v => {
   if (v.afloop || v.pdf_standard || v.druktekens) s.push(v.druktekens ? "Met druktekens" : "Zonder druktekens");
   return s.length ? `<div class="specs">${s.map(x => `<span>${x}</span>`).join("")}</div>` : "";
 };
+const fileName = f => decodeURIComponent(String(f || "").split("/").pop());
 const sizeBox = v => {
-  const [last, ...older] = v.log || [];
+  const log = v.log || [], last = log[0];
+  const rows = [
+    ["Bestand", fileName(v.file)],
+    ["Versie", fileVersion(v.file).replace("versie ", "")],
+    ["PDF", v.pdf_standard],
+    ["Afloop", v.afloop],
+    ["Druktekens", fileKind(v.file) === "Drukklare PDF" && (v.pdf_standard || v.afloop || v.druktekens) ? (v.druktekens ? "Ja" : "Nee") : ""]
+  ].filter(r => r[1]);
   return `
     <div class="size-box">
       <a class="size" href="${v.file || "#"}" target="_blank" rel="noopener">
-        <span><span class="label">${v.size}</span><small>${[fileKind(v.file), fileVersion(v.file), last ? fmt(last.date) : ""].filter(Boolean).join(" · ")}</small></span>
+        <span><span class="label">${v.size}</span>
+          <small class="meta" tabindex="0">${[fileKind(v.file), fileVersion(v.file)].filter(Boolean).join(" · ")} <span class="i">i</span>
+            <span class="pop" role="tooltip">
+              <dl>${rows.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>
+              <span class="pop-title">Logboek</span>
+              ${log.length ? log.map(a => `<span class="pop-log"><b>${fmt(a.date)}${a.status ? " · " + a.status : ""}</b>${a.text || ""}</span>`).join("")
+                : `<span class="pop-log">Nog geen aanpassingen genoteerd.</span>`}
+            </span>
+          </small>
+        </span>
         <span class="arrow">→</span>
       </a>
       ${specs(v)}
-      ${last ? `<div class="note">${badge(last)}<span class="note-label">Logboek · ${fmt(last.date)}</span>${last.text || ""}</div>` : ""}
-      ${older.length ? `<details class="history"><summary>Eerdere versies (${older.length})</summary>
-        ${older.map(a => `<div class="note">${badge(a)}<span class="note-label">${fmt(a.date)}</span>${a.text || ""}</div>`).join("")}
-      </details>` : ""}
+      ${last && last.status ? `<div class="status-row">${badge(last)}<span>${fmt(last.date)}</span></div>` : ""}
     </div>`;
 };
 const productCard = (id, p, color, extra = "") => `
@@ -384,7 +420,7 @@ const tabsBar = (cid, items) => `<div class="tabs">${items.length > 1
 function renderCategory(c, sub){
   if (c.type === "huisstijl") return renderHuisstijl(c, sub);
   content.innerHTML = back + tabsBar(c.id, c.products.map(p => [slug(p.name), p.name])) + `
-    <div class="grid">${c.products.map(p => productCard(`${c.id}-${slug(p.name)}`, p, c.color)).join("")}</div>`;
+    <div class="grid">${c.products.map(p => productCard(`${c.id}-${slug(p.name)}`, p, c.color, c.id === "logo" ? "fit-contain" : "")).join("")}</div>`;
 }
 
 let HS = {};
