@@ -1,0 +1,84 @@
+{
+  "hoofdkleuren": [
+    {
+      "naam": "Hoofdkleur 1 (voorbeeld)",
+      "hex": "#000000",
+      "rgb": "0, 0, 0",
+      "cmyk": "",
+      "pantone": ""
+    },
+    {
+      "naam": "Hoofdkleur 2 (voorbeeld)",
+      "hex": "#FFFFFF",
+      "rgb": "255, 255, 255",
+      "cmyk": "",
+      "pantone": ""
+    }
+  ],
+  "productkleuren": [
+    {
+      "groep": "Kruiden",
+      "product": "Kruiden 1",
+      "hex": "#E1703B",
+      "rgb": "225, 112, 59",
+      "cmyk": "",
+      "pantone": ""
+    },
+    {
+      "groep": "Kruiden",
+      "product": "Kruiden 2",
+      "hex": "#B8B0DC",
+      "rgb": "184, 176, 220",
+      "cmyk": "",
+      "pantone": ""
+    },
+    {
+      "groep": "Kruiden",
+      "product": "Kruiden 3",
+      "hex": "#CFDAC7",
+      "rgb": "207, 218, 199",
+      "cmyk": "",
+      "pantone": ""
+    },
+    {
+      "groep": "Kruiden",
+      "product": "Kruiden 4",
+      "hex": "#F5EF7B",
+      "rgb": "245, 239, 123",
+      "cmyk": "",
+      "pantone": ""
+    },
+    {
+      "groep": "Sauzen",
+      "product": "Saus 1",
+      "hex": "#E1703B",
+      "rgb": "225, 112, 59",
+      "cmyk": "",
+      "pantone": ""
+    },
+    {
+      "groep": "Sauzen",
+      "product": "Saus 2",
+      "hex": "#B8B0DC",
+      "rgb": "184, 176, 220",
+      "cmyk": "",
+      "pantone": ""
+    },
+    {
+      "groep": "Sauzen",
+      "product": "Saus 3",
+      "hex": "#CFDAC7",
+      "rgb": "207, 218, 199",
+      "cmyk": "",
+      "pantone": ""
+    },
+    {
+      "groep": "Sauzen",
+      "product": "Saus 4",
+      "hex": "#F5EF7B",
+      "rgb": "245, 239, 123",
+      "cmyk": "",
+      "pantone": ""
+    }
+  ]
+}

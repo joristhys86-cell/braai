@@ -550,10 +550,23 @@ async function load(file){
   return r.json();
 }
 
-Promise.all([load("content/site.json"), load("content/categorieen.json"), load("content/huisstijl.json").catch(() => ({}))])
-  .then(([site, cats, hs]) => {
-    SITE = site; HS = hs || {};
-    CATEGORIES = (cats.categorieen || []).map(c => ({ ...c, id: slug(c.title), products: c.products || [] }));
+/* Volgorde van de categorieën in het menu */
+const CAT_FILES = ["logo", "huisstijl", "kruiden", "sauzen", "varia"];
+const HS_FILES = ["algemeen", "kleuren", "lettertypes", "rays", "mascottes"];
+
+Promise.all([
+  load("content/site.json"),
+  Promise.all(CAT_FILES.map(f => f === "huisstijl" ? null : load(`content/${f}.json`).catch(() => null))),
+  Promise.all(HS_FILES.map(f => load(`content/huisstijl/${f}.json`).catch(() => ({}))))
+])
+  .then(([site, cats, hsParts]) => {
+    SITE = site;
+    HS = Object.assign({}, ...hsParts);
+    CATEGORIES = CAT_FILES.map((f, i) => f === "huisstijl"
+        ? { title: HS.title || "Huisstijl", color: HS.color || "salie", intro: HS.intro || "", foto: HS.foto || "", type: "huisstijl", products: [] }
+        : cats[i] && { ...cats[i], type: "bestanden" })
+      .filter(Boolean)
+      .map(c => ({ ...c, id: slug(c.title), products: c.products || [] }));
     const byDate = (a, b) => String(b.date).localeCompare(String(a.date));
     /* Het algemene logboek wordt opgebouwd uit de logboekjes van alle bestanden */
     CATEGORIES.forEach(c => c.products.forEach(p => (p.variants || []).forEach(v => {

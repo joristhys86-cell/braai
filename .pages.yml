@@ -1,262 +1,536 @@
 media:
   input: files
   output: files
-
 content:
-  - name: categorieen
-    label: Categorieën en drukfiles
-    type: file
-    path: content/categorieen.json
+- name: homepagina
+  label: Homepagina en paswoord
+  type: file
+  path: content/site.json
+  fields:
+  - name: paswoord
+    label: Paswoord voordeur (leeg = geen voordeur)
+    type: string
+  - name: logo
+    label: Logo (linksboven)
+    type: image
+  - name: welkom_titel
+    label: Welkomsttitel
+    type: string
+  - name: welkom_tekst
+    label: Welkomsttekst
+    type: text
+  - name: uitleg
+    label: Uitleg
+    type: text
+  - name: foto
+    label: Foto naast de verwelkoming
+    type: image
+  - name: foto_2
+    label: Foto onderaan het raster
+    type: image
+- name: logo
+  label: Logo
+  type: file
+  path: content/logo.json
+  fields:
+  - name: title
+    label: Naam in het menu
+    type: string
+  - name: color
+    label: Kleur
+    type: select
+    options:
+      values:
+      - lila
+      - oranje
+      - salie
+      - geel
+      - perzik
+  - name: intro
+    label: Korte uitleg op de homepagina
+    type: text
+  - name: foto
+    label: Foto op het mapje (homepagina)
+    type: image
+  - name: products
+    label: Producten (één kaart per product)
+    type: object
+    list: true
     fields:
-      - name: categorieen
-        label: Categorieën
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Naam categorie
-            type: string
-          - name: type
-            label: Soort pagina
-            type: select
-            options:
-              values: [bestanden, huisstijl]
-          - name: color
-            label: Kleur
-            type: select
-            options:
-              values: [lila, oranje, salie, geel, perzik]
-          - name: intro
-            label: Korte uitleg
-            type: text
-          - name: foto
-            label: Foto op de homepagina
-            type: image
-          - name: products
-            label: Producten
-            type: object
-            list: true
-            fields:
-              - name: name
-                label: Naam product
-                type: string
-              - name: color
-                label: Kleur
-                type: select
-                options:
-                  values: [lila, oranje, salie, geel, perzik]
-              - name: image
-                label: Preview (afbeelding)
-                type: image
-              - name: variants
-                label: Formaten / bestanden
-                type: object
-                list: true
-                fields:
-                  - name: size
-                    label: Formaat (bv. 250 ml)
-                    type: string
-                  - name: file
-                    label: Drukfile
-                    type: file
-                  - name: log
-                    label: Logboek van dit bestand
-                    type: object
-                    list: true
-                    fields:
-                      - name: date
-                        label: Datum
-                        type: date
-                      - name: status
-                        label: Status
-                        type: select
-                        options:
-                          values: ["", "Ter goedkeuring", "Aangepast", "Goedgekeurd"]
-                      - name: text
-                        label: Wat is er aangepast?
-                        type: text
-
-  - name: site
-    label: Teksten homepagina
-    type: file
-    path: content/site.json
-    fields:
-      - name: paswoord
-        label: Paswoord voordeur (leeg = geen voordeur)
+    - name: name
+      label: Naam product
+      type: string
+    - name: color
+      label: Kleur
+      type: select
+      options:
+        values:
+        - lila
+        - oranje
+        - salie
+        - geel
+        - perzik
+    - name: image
+      label: Preview (afbeelding)
+      type: image
+    - name: variants
+      label: Formaten / bestanden
+      type: object
+      list: true
+      fields:
+      - name: size
+        label: Formaat (bv. 250 ml)
         type: string
-      - name: logo
-        label: Logo (linksboven)
-        type: image
-      - name: welkom_titel
-        label: Welkomsttitel
-        type: string
-      - name: welkom_tekst
-        label: Welkomsttekst
-        type: text
-      - name: uitleg
-        label: Uitleg
-        type: text
-      - name: foto
-        label: Foto naast de verwelkoming
-        type: image
-      - name: foto_2
-        label: Foto onderaan het raster
-        type: image
-
-  - name: huisstijl
-    label: Huisstijl
-    type: file
-    path: content/huisstijl.json
+      - name: file
+        label: Drukfile
+        type: file
+      - name: log
+        label: Logboek van dit bestand
+        type: object
+        list: true
+        fields:
+        - name: date
+          label: Datum
+          type: date
+        - name: status
+          label: Status
+          type: select
+          options:
+            values:
+            - ''
+            - Ter goedkeuring
+            - Aangepast
+            - Goedgekeurd
+        - name: text
+          label: Wat is er aangepast?
+          type: text
+- name: huisstijl
+  label: Huisstijl · algemeen
+  type: file
+  path: content/huisstijl/algemeen.json
+  fields:
+  - name: title
+    label: Naam in het menu
+    type: string
+  - name: color
+    label: Kleur
+    type: select
+    options:
+      values:
+      - lila
+      - oranje
+      - salie
+      - geel
+      - perzik
+  - name: intro
+    label: Korte uitleg op de homepagina
+    type: text
+  - name: foto
+    label: Foto op het mapje (homepagina)
+    type: image
+  - name: omslag
+    label: Foto's op de mapjes
+    type: object
     fields:
-      - name: omslag
-        label: Foto's op de mapjes
-        type: object
-        fields:
-          - name: kleuren
-            label: Mapje Kleuren (leeg = kleurstroken)
-            type: image
-          - name: lettertypes
-            label: Mapje Lettertypes
-            type: image
-          - name: rays
-            label: Mapje Rays
-            type: image
-          - name: mascottes-kruiden
-            label: Mapje Mascottes kruiden
-            type: image
-          - name: mascottes-sauzen
-            label: Mapje Mascottes sauzen
-            type: image
-      - name: hoofdkleuren
-        label: Hoofdkleuren
-        type: object
-        list: true
-        fields:
-          - name: naam
-            label: Naam kleur
-            type: string
-          - name: hex
-            label: HEX (bv. #E1703B)
-            type: string
-          - name: rgb
-            label: RGB (bv. 225, 112, 59)
-            type: string
-          - name: cmyk
-            label: CMYK (optioneel)
-            type: string
-          - name: pantone
-            label: Pantone (optioneel)
-            type: string
-      - name: productkleuren
-        label: Extra kleur per kruid of saus
-        type: object
-        list: true
-        fields:
-          - name: groep
-            label: Kruiden of sauzen?
-            type: select
-            options:
-              values: [Kruiden, Sauzen]
-          - name: product
-            label: Naam kruid of saus
-            type: string
-          - name: hex
-            label: HEX (bv. #E1703B)
-            type: string
-          - name: rgb
-            label: RGB (bv. 225, 112, 59)
-            type: string
-          - name: cmyk
-            label: CMYK (optioneel)
-            type: string
-          - name: pantone
-            label: Pantone (optioneel)
-            type: string
-      - name: lettertypes
-        label: Lettertypes
-        type: object
-        list: true
-        fields:
-          - name: naam
-            label: Naam lettertype
-            type: string
-          - name: gebruik
-            label: Waarvoor gebruikt?
-            type: string
-          - name: gewichten
-            label: Gewichten (bv. Regular, Bold)
-            type: string
-          - name: voorbeeld
-            label: Voorbeeldafbeelding (bv. alfabet in het lettertype)
-            type: image
-          - name: link
-            label: Link naar aankooppagina
-            type: string
-      - name: rays
-        label: Rays
-        type: object
-        fields:
-          - name: image
-            label: Preview
-            type: image
-          - name: variants
-            label: Bestanden
-            type: object
-            list: true
-            fields:
-              - name: size
-                label: Formaat (bv. Set (ZIP))
-                type: string
-              - name: file
-                label: Bestand
-                type: file
-              - name: log
-                label: Logboek van dit bestand
-                type: object
-                list: true
-                fields:
-                  - name: date
-                    label: Datum
-                    type: date
-                  - name: status
-                    label: Status
-                    type: select
-                    options:
-                      values: ["", "Ter goedkeuring", "Aangepast", "Goedgekeurd"]
-                  - name: text
-                    label: Wat is er aangepast?
-                    type: text
-      - name: mascottes_kruiden
-        label: Mascottes kruiden
+    - name: kleuren
+      label: Mapje Kleuren (leeg = kleurstroken)
+      type: image
+    - name: lettertypes
+      label: Mapje Lettertypes
+      type: image
+    - name: rays
+      label: Mapje Rays
+      type: image
+    - name: mascottes-kruiden
+      label: Mapje Mascottes kruiden
+      type: image
+    - name: mascottes-sauzen
+      label: Mapje Mascottes sauzen
+      type: image
+- name: huisstijl-kleuren
+  label: Huisstijl · kleuren
+  type: file
+  path: content/huisstijl/kleuren.json
+  fields:
+  - name: hoofdkleuren
+    label: Hoofdkleuren
+    type: object
+    list: true
+    fields:
+    - name: naam
+      label: Naam kleur
+      type: string
+    - name: hex
+      label: HEX (bv.
+      type: string
+    - name: rgb
+      label: RGB (bv. 225, 112, 59)
+      type: string
+    - name: cmyk
+      label: CMYK (optioneel)
+      type: string
+    - name: pantone
+      label: Pantone (optioneel)
+      type: string
+  - name: productkleuren
+    label: Extra kleur per kruid of saus
+    type: object
+    list: true
+    fields:
+    - name: groep
+      label: Kruiden of sauzen?
+      type: select
+      options:
+        values:
+        - Kruiden
+        - Sauzen
+    - name: product
+      label: Naam kruid of saus
+      type: string
+    - name: hex
+      label: HEX (bv.
+      type: string
+    - name: rgb
+      label: RGB (bv. 225, 112, 59)
+      type: string
+    - name: cmyk
+      label: CMYK (optioneel)
+      type: string
+    - name: pantone
+      label: Pantone (optioneel)
+      type: string
+- name: huisstijl-lettertypes
+  label: Huisstijl · lettertypes
+  type: file
+  path: content/huisstijl/lettertypes.json
+  fields:
+  - name: lettertypes
+    label: Lettertypes
+    type: object
+    list: true
+    fields:
+    - name: naam
+      label: Naam lettertype
+      type: string
+    - name: gebruik
+      label: Waarvoor gebruikt?
+      type: string
+    - name: gewichten
+      label: Gewichten (bv. Regular, Bold)
+      type: string
+    - name: voorbeeld
+      label: Voorbeeldafbeelding (bv. alfabet in het lettertype)
+      type: image
+    - name: link
+      label: Link naar aankooppagina
+      type: string
+- name: huisstijl-rays
+  label: Huisstijl · Rays
+  type: file
+  path: content/huisstijl/rays.json
+  fields:
+  - name: rays
+    label: Rays
+    type: object
+    fields:
+    - name: image
+      label: Preview
+      type: image
+    - name: variants
+      label: Bestanden
+      type: object
+      list: true
+      fields:
+      - name: size
+        label: Formaat (bv. Set (ZIP))
+        type: string
+      - name: file
+        label: Bestand
+        type: file
+      - name: log
+        label: Logboek van dit bestand
         type: object
         list: true
         fields:
-          - name: naam
-            label: Naam
-            type: string
-          - name: image
-            label: Prent (preview)
-            type: image
-          - name: jpg
-            label: JPG-bestand
-            type: file
-          - name: png
-            label: PNG-bestand
-            type: file
-      - name: mascottes_sauzen
-        label: Mascottes sauzen
+        - name: date
+          label: Datum
+          type: date
+        - name: status
+          label: Status
+          type: select
+          options:
+            values:
+            - ''
+            - Ter goedkeuring
+            - Aangepast
+            - Goedgekeurd
+        - name: text
+          label: Wat is er aangepast?
+          type: text
+- name: huisstijl-mascottes
+  label: Huisstijl · mascottes
+  type: file
+  path: content/huisstijl/mascottes.json
+  fields:
+  - name: mascottes_kruiden
+    label: Mascottes kruiden
+    type: object
+    list: true
+    fields:
+    - name: naam
+      label: Naam
+      type: string
+    - name: image
+      label: Prent (preview)
+      type: image
+    - name: jpg
+      label: JPG-bestand
+      type: file
+    - name: png
+      label: PNG-bestand
+      type: file
+  - name: mascottes_sauzen
+    label: Mascottes sauzen
+    type: object
+    list: true
+    fields:
+    - name: naam
+      label: Naam
+      type: string
+    - name: image
+      label: Prent (preview)
+      type: image
+    - name: jpg
+      label: JPG-bestand
+      type: file
+    - name: png
+      label: PNG-bestand
+      type: file
+- name: kruiden
+  label: Kruiden
+  type: file
+  path: content/kruiden.json
+  fields:
+  - name: title
+    label: Naam in het menu
+    type: string
+  - name: color
+    label: Kleur
+    type: select
+    options:
+      values:
+      - lila
+      - oranje
+      - salie
+      - geel
+      - perzik
+  - name: intro
+    label: Korte uitleg op de homepagina
+    type: text
+  - name: foto
+    label: Foto op het mapje (homepagina)
+    type: image
+  - name: products
+    label: Producten (één kaart per product)
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Naam product
+      type: string
+    - name: color
+      label: Kleur
+      type: select
+      options:
+        values:
+        - lila
+        - oranje
+        - salie
+        - geel
+        - perzik
+    - name: image
+      label: Preview (afbeelding)
+      type: image
+    - name: variants
+      label: Formaten / bestanden
+      type: object
+      list: true
+      fields:
+      - name: size
+        label: Formaat (bv. 250 ml)
+        type: string
+      - name: file
+        label: Drukfile
+        type: file
+      - name: log
+        label: Logboek van dit bestand
         type: object
         list: true
         fields:
-          - name: naam
-            label: Naam
-            type: string
-          - name: image
-            label: Prent (preview)
-            type: image
-          - name: jpg
-            label: JPG-bestand
-            type: file
-          - name: png
-            label: PNG-bestand
-            type: file
+        - name: date
+          label: Datum
+          type: date
+        - name: status
+          label: Status
+          type: select
+          options:
+            values:
+            - ''
+            - Ter goedkeuring
+            - Aangepast
+            - Goedgekeurd
+        - name: text
+          label: Wat is er aangepast?
+          type: text
+- name: sauzen
+  label: Sauzen
+  type: file
+  path: content/sauzen.json
+  fields:
+  - name: title
+    label: Naam in het menu
+    type: string
+  - name: color
+    label: Kleur
+    type: select
+    options:
+      values:
+      - lila
+      - oranje
+      - salie
+      - geel
+      - perzik
+  - name: intro
+    label: Korte uitleg op de homepagina
+    type: text
+  - name: foto
+    label: Foto op het mapje (homepagina)
+    type: image
+  - name: products
+    label: Producten (één kaart per product)
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Naam product
+      type: string
+    - name: color
+      label: Kleur
+      type: select
+      options:
+        values:
+        - lila
+        - oranje
+        - salie
+        - geel
+        - perzik
+    - name: image
+      label: Preview (afbeelding)
+      type: image
+    - name: variants
+      label: Formaten / bestanden
+      type: object
+      list: true
+      fields:
+      - name: size
+        label: Formaat (bv. 250 ml)
+        type: string
+      - name: file
+        label: Drukfile
+        type: file
+      - name: log
+        label: Logboek van dit bestand
+        type: object
+        list: true
+        fields:
+        - name: date
+          label: Datum
+          type: date
+        - name: status
+          label: Status
+          type: select
+          options:
+            values:
+            - ''
+            - Ter goedkeuring
+            - Aangepast
+            - Goedgekeurd
+        - name: text
+          label: Wat is er aangepast?
+          type: text
+- name: varia
+  label: Varia
+  type: file
+  path: content/varia.json
+  fields:
+  - name: title
+    label: Naam in het menu
+    type: string
+  - name: color
+    label: Kleur
+    type: select
+    options:
+      values:
+      - lila
+      - oranje
+      - salie
+      - geel
+      - perzik
+  - name: intro
+    label: Korte uitleg op de homepagina
+    type: text
+  - name: foto
+    label: Foto op het mapje (homepagina)
+    type: image
+  - name: products
+    label: Producten (één kaart per product)
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Naam product
+      type: string
+    - name: color
+      label: Kleur
+      type: select
+      options:
+        values:
+        - lila
+        - oranje
+        - salie
+        - geel
+        - perzik
+    - name: image
+      label: Preview (afbeelding)
+      type: image
+    - name: variants
+      label: Formaten / bestanden
+      type: object
+      list: true
+      fields:
+      - name: size
+        label: Formaat (bv. 250 ml)
+        type: string
+      - name: file
+        label: Drukfile
+        type: file
+      - name: log
+        label: Logboek van dit bestand
+        type: object
+        list: true
+        fields:
+        - name: date
+          label: Datum
+          type: date
+        - name: status
+          label: Status
+          type: select
+          options:
+            values:
+            - ''
+            - Ter goedkeuring
+            - Aangepast
+            - Goedgekeurd
+        - name: text
+          label: Wat is er aangepast?
+          type: text

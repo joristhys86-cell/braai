@@ -1,0 +1,37 @@
+{
+  "title": "Varia",
+  "color": "geel",
+  "intro": "Overige ontwerpen, zoals de geschenkdoos en de beachflag.",
+  "foto": "",
+  "products": [
+    {
+      "name": "Geschenkdoos",
+      "color": "perzik",
+      "image": "",
+      "variants": [
+        {
+          "size": "Drukfile",
+          "file": "files/varia/geschenkdoos.pdf",
+          "log": []
+        },
+        {
+          "size": "Stansvorm",
+          "file": "files/varia/geschenkdoos-stans.pdf",
+          "log": []
+        }
+      ]
+    },
+    {
+      "name": "Beachflag",
+      "color": "salie",
+      "image": "",
+      "variants": [
+        {
+          "size": "Drukfile",
+          "file": "files/varia/beachflag.pdf",
+          "log": []
+        }
+      ]
+    }
+  ]
+}

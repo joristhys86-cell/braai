@@ -1,0 +1,54 @@
+{
+  "mascottes_kruiden": [
+    {
+      "naam": "Kruiden 1",
+      "image": "",
+      "jpg": "files/mascottes/kruiden/kruiden-1.jpg",
+      "png": "files/mascottes/kruiden/kruiden-1.png"
+    },
+    {
+      "naam": "Kruiden 2",
+      "image": "",
+      "jpg": "files/mascottes/kruiden/kruiden-2.jpg",
+      "png": "files/mascottes/kruiden/kruiden-2.png"
+    },
+    {
+      "naam": "Kruiden 3",
+      "image": "",
+      "jpg": "files/mascottes/kruiden/kruiden-3.jpg",
+      "png": "files/mascottes/kruiden/kruiden-3.png"
+    },
+    {
+      "naam": "Kruiden 4",
+      "image": "",
+      "jpg": "files/mascottes/kruiden/kruiden-4.jpg",
+      "png": "files/mascottes/kruiden/kruiden-4.png"
+    }
+  ],
+  "mascottes_sauzen": [
+    {
+      "naam": "Saus 1",
+      "image": "",
+      "jpg": "files/mascottes/sauzen/saus-1.jpg",
+      "png": "files/mascottes/sauzen/saus-1.png"
+    },
+    {
+      "naam": "Saus 2",
+      "image": "",
+      "jpg": "files/mascottes/sauzen/saus-2.jpg",
+      "png": "files/mascottes/sauzen/saus-2.png"
+    },
+    {
+      "naam": "Saus 3",
+      "image": "",
+      "jpg": "files/mascottes/sauzen/saus-3.jpg",
+      "png": "files/mascottes/sauzen/saus-3.png"
+    },
+    {
+      "naam": "Saus 4",
+      "image": "",
+      "jpg": "files/mascottes/sauzen/saus-4.jpg",
+      "png": "files/mascottes/sauzen/saus-4.png"
+    }
+  ]
+}

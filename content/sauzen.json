@@ -1,0 +1,92 @@
+{
+  "title": "Sauzen",
+  "color": "lila",
+  "intro": "Etiketten voor de sausflessen, in 250 ml en 500 ml.",
+  "foto": "",
+  "products": [
+    {
+      "name": "Saus 1",
+      "color": "lila",
+      "image": "",
+      "variants": [
+        {
+          "size": "250 ml",
+          "file": "files/sauzen/saus-1-250ml.pdf",
+          "log": [
+            {
+              "date": "2026-12-11",
+              "status": "Goedgekeurd",
+              "text": "Voorbeeld: goedgekeurd via mail door Dimitri."
+            },
+            {
+              "date": "2026-12-09",
+              "status": "Aangepast",
+              "text": "Voorbeeld: kleur van het logo aangepast na feedback."
+            },
+            {
+              "date": "2026-12-04",
+              "status": "Ter goedkeuring",
+              "text": "Voorbeeld: eerste versie doorgestuurd."
+            }
+          ]
+        },
+        {
+          "size": "500 ml",
+          "file": "files/sauzen/saus-1-500ml.pdf",
+          "log": []
+        }
+      ]
+    },
+    {
+      "name": "Saus 2",
+      "color": "oranje",
+      "image": "",
+      "variants": [
+        {
+          "size": "250 ml",
+          "file": "files/sauzen/saus-2-250ml.pdf",
+          "log": []
+        },
+        {
+          "size": "500 ml",
+          "file": "files/sauzen/saus-2-500ml.pdf",
+          "log": []
+        }
+      ]
+    },
+    {
+      "name": "Saus 3",
+      "color": "salie",
+      "image": "",
+      "variants": [
+        {
+          "size": "250 ml",
+          "file": "files/sauzen/saus-3-250ml.pdf",
+          "log": []
+        },
+        {
+          "size": "500 ml",
+          "file": "files/sauzen/saus-3-500ml.pdf",
+          "log": []
+        }
+      ]
+    },
+    {
+      "name": "Saus 4",
+      "color": "geel",
+      "image": "",
+      "variants": [
+        {
+          "size": "250 ml",
+          "file": "files/sauzen/saus-4-250ml.pdf",
+          "log": []
+        },
+        {
+          "size": "500 ml",
+          "file": "files/sauzen/saus-4-500ml.pdf",
+          "log": []
+        }
+      ]
+    }
+  ]
+}
