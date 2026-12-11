@@ -84,6 +84,26 @@ content:
       - name: file
         label: Drukfile
         type: file
+      - name: pdf_standard
+        label: PDF-standaard
+        type: select
+        options:
+          values:
+          - ''
+          - PDF/X-1a
+          - PDF/X-4
+      - name: afloop
+        label: Afloop (bleed)
+        type: select
+        options:
+          values:
+          - ''
+          - Geen
+          - 3 mm
+          - 5 mm
+      - name: druktekens
+        label: Met druktekens (snijtekens)
+        type: boolean
       - name: log
         label: Logboek van dit bestand
         type: object
@@ -362,6 +382,26 @@ content:
       - name: file
         label: Drukfile
         type: file
+      - name: pdf_standard
+        label: PDF-standaard
+        type: select
+        options:
+          values:
+          - ''
+          - PDF/X-1a
+          - PDF/X-4
+      - name: afloop
+        label: Afloop (bleed)
+        type: select
+        options:
+          values:
+          - ''
+          - Geen
+          - 3 mm
+          - 5 mm
+      - name: druktekens
+        label: Met druktekens (snijtekens)
+        type: boolean
       - name: log
         label: Logboek van dit bestand
         type: object
@@ -438,6 +478,26 @@ content:
       - name: file
         label: Drukfile
         type: file
+      - name: pdf_standard
+        label: PDF-standaard
+        type: select
+        options:
+          values:
+          - ''
+          - PDF/X-1a
+          - PDF/X-4
+      - name: afloop
+        label: Afloop (bleed)
+        type: select
+        options:
+          values:
+          - ''
+          - Geen
+          - 3 mm
+          - 5 mm
+      - name: druktekens
+        label: Met druktekens (snijtekens)
+        type: boolean
       - name: log
         label: Logboek van dit bestand
         type: object
@@ -514,6 +574,26 @@ content:
       - name: file
         label: Drukfile
         type: file
+      - name: pdf_standard
+        label: PDF-standaard
+        type: select
+        options:
+          values:
+          - ''
+          - PDF/X-1a
+          - PDF/X-4
+      - name: afloop
+        label: Afloop (bleed)
+        type: select
+        options:
+          values:
+          - ''
+          - Geen
+          - 3 mm
+          - 5 mm
+      - name: druktekens
+        label: Met druktekens (snijtekens)
+        type: boolean
       - name: log
         label: Logboek van dit bestand
         type: object

@@ -114,6 +114,8 @@
   .note{font-size:13px;padding:0 16px 10px;line-height:1.4}
   .note-label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
   .history{padding:0 0 4px}
+  .specs{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+  .specs span{font:600 10px var(--display);text-transform:uppercase;letter-spacing:.04em;background:var(--grijs);border-radius:999px;padding:4px 9px}
   /* Detailpagina's kleuren en lettertypes */
   .detail{max-width:1120px;padding-top:10px}
   .page-head{padding:18px 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
@@ -334,6 +336,14 @@ const fileKind = f => {
   const ext = String(f || "").split("?")[0].split(".").pop().toLowerCase();
   return { pdf: "Drukklare PDF", jpg: "JPG", jpeg: "JPG", png: "PNG", zip: "ZIP", svg: "SVG" }[ext] || "Download";
 };
+const specs = v => {
+  if (fileKind(v.file) !== "Drukklare PDF") return "";
+  const s = [];
+  if (v.pdf_standard) s.push(v.pdf_standard);
+  if (v.afloop) s.push(v.afloop === "Geen" ? "Zonder afloop" : v.afloop + " afloop");
+  if (v.afloop || v.pdf_standard || v.druktekens) s.push(v.druktekens ? "Met druktekens" : "Zonder druktekens");
+  return s.length ? `<div class="specs">${s.map(x => `<span>${x}</span>`).join("")}</div>` : "";
+};
 const sizeBox = v => {
   const [last, ...older] = v.log || [];
   return `
@@ -342,6 +352,7 @@ const sizeBox = v => {
         <span><span class="label">${v.size}</span><small>${fileKind(v.file)}${last ? " · versie " + fmt(last.date) : ""}</small></span>
         <span class="arrow">→</span>
       </a>
+      ${specs(v)}
       ${last ? `<div class="note">${badge(last)}<span class="note-label">Logboek · ${fmt(last.date)}</span>${last.text || ""}</div>` : ""}
       ${older.length ? `<details class="history"><summary>Eerdere versies (${older.length})</summary>
         ${older.map(a => `<div class="note">${badge(a)}<span class="note-label">${fmt(a.date)}</span>${a.text || ""}</div>`).join("")}
