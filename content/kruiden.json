@@ -42,8 +42,16 @@
       "variants": [
         {
           "size": "140 g",
-          "file": "files/kruiden/kruiden-3-140g.pdf",
-          "druktekens": false
+          "file": "files/Porkpal_140gr_008.pdf",
+          "pdf_standard": "PDF/X-1a",
+          "afloop": "3 mm",
+          "druktekens": false,
+          "log": [
+            {
+              "date": "2026-12-11",
+              "text": "- Toevoegen GROENTEN en SPECERIJEN\n- Update hoeveelheid per 100gr"
+            }
+          ]
         },
         {
           "size": "250 g",
